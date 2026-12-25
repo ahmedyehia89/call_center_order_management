@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_call_center_cancel_reason_list" model="ir.ui.view">
+        <field name="name">call.center.cancel.reason.list</field>
+        <field name="model">call.center.cancel.reason</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="side"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_call_center_cancel_reason" model="ir.actions.act_window">
+        <field name="name">Cancellation Reasons</field>
+        <field name="res_model">call.center.cancel.reason</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

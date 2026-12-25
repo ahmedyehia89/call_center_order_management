@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_call_center" model="ir.ui.view">
+        <field name="name">res.partner.form.call.center</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_call_center_orders" type="object" class="oe_stat_button"
+                        icon="fa-phone" groups="restaurant_call_center.group_call_center_agent">
+                    <field name="call_center_order_count" widget="statinfo" string="CC Orders"/>
+                </button>
+                <button name="action_view_call_center_complaints" type="object" class="oe_stat_button"
+                        icon="fa-exclamation-triangle" groups="restaurant_call_center.group_call_center_agent">
+                    <field name="call_center_complaint_count" widget="statinfo" string="Complaints"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Call Center" name="call_center" groups="restaurant_call_center.group_call_center_agent">
+                    <group>
+                        <field name="call_center_alt_phone" widget="phone"/>
+                        <field name="call_center_note"/>
+                    </group>
+                    <button name="action_repeat_last_order" type="object" string="Repeat Last Order" class="btn-primary"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

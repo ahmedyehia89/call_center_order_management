@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_call_center_call_list" model="ir.ui.view">
+        <field name="name">call.center.call.list</field>
+        <field name="model">call.center.call</field>
+        <field name="arch" type="xml">
+            <list string="Calls" decoration-danger="state == 'missed'" decoration-muted="state == 'auto_closed'">
+                <field name="name"/>
+                <field name="start_datetime"/>
+                <field name="phone"/>
+                <field name="partner_id"/>
+                <field name="cc_agent_id"/>
+                <field name="agent_id" optional="hide"/>
+                <field name="duration_minutes" avg="Avg" widget="float_time"/>
+                <field name="outcome"/>
+                <field name="order_count"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_call_center_call_form" model="ir.ui.view">
+        <field name="name">call.center.call.form</field>
+        <field name="model">call.center.call</field>
+        <field name="arch" type="xml">
+            <form string="Call">
+                <header>
+                    <button name="action_end_call" string="End Call" type="object" class="btn-primary"
+                            invisible="state not in ('ringing', 'in_progress')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="ringing,in_progress,done"/>
+                </header>
+                <sheet>
+                    <h1><field name="name"/></h1>
+                    <group>
+                        <group>
+                            <field name="phone"/>
+                            <field name="partner_id"/>
+                            <field name="cc_agent_id"/>
+                            <field name="agent_id"/>
+                            <field name="agent_session_id"/>
+                            <field name="employee_id"/>
+                            <field name="source"/>
+                            <field name="external_ref"/>
+                        </group>
+                        <group>
+                            <field name="start_datetime"/>
+                            <field name="end_datetime"/>
+                            <field name="duration_minutes" widget="float_time"/>
+                            <field name="outcome"/>
+                            <field name="converted_rate"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Call notes..."/>
+                    <field name="order_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="branch_id"/>
+                            <field name="amount_total"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_call_center_call_search" model="ir.ui.view">
+        <field name="name">call.center.call.search</field>
+        <field name="model">call.center.call</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="partner_id"/>
+                <field name="agent_id"/>
+                <field name="cc_agent_id"/>
+                <filter string="Missed" name="missed" domain="[('state', '=', 'missed')]"/>
+                <filter string="Converted" name="converted" domain="[('converted_rate', '&gt;', 0)]"/>
+                <group>
+                    <filter string="Employee" name="group_employee" context="{'group_by': 'cc_agent_id'}"/>
+                    <filter string="Agent Login" name="group_agent" context="{'group_by': 'agent_id'}"/>
+                    <filter string="Outcome" name="group_outcome" context="{'group_by': 'outcome'}"/>
+                    <filter string="Day" name="group_day" context="{'group_by': 'start_datetime:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_call_center_call_pivot" model="ir.ui.view">
+        <field name="name">call.center.call.pivot</field>
+        <field name="model">call.center.call</field>
+        <field name="arch" type="xml">
+            <pivot string="Calls Analysis">
+                <field name="cc_agent_id" type="row"/>
+                <field name="outcome" type="col"/>
+                <field name="duration_minutes" type="measure"/>
+                <field name="converted_rate" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_call_center_call_graph" model="ir.ui.view">
+        <field name="name">call.center.call.graph</field>
+        <field name="model">call.center.call</field>
+        <field name="arch" type="xml">
+            <graph string="Calls per Agent" type="bar">
+                <field name="agent_id"/>
+                <field name="duration_minutes" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_call_center_call" model="ir.actions.act_window">
+        <field name="name">Calls</field>
+        <field name="res_model">call.center.call</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="action_call_center_calls_analysis" model="ir.actions.act_window">
+        <field name="name">Calls per Agent</field>
+        <field name="res_model">call.center.call</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+</odoo>

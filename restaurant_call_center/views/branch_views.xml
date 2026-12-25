@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_call_center_branch_list" model="ir.ui.view">
+        <field name="name">call.center.branch.list</field>
+        <field name="model">call.center.branch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="warehouse_id"/>
+                <field name="open_from" widget="float_time"/>
+                <field name="open_to" widget="float_time"/>
+                <field name="is_open_now" widget="boolean"/>
+                <field name="open_order_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_call_center_branch_form" model="ir.ui.view">
+        <field name="name">call.center.branch.form</field>
+        <field name="model">call.center.branch</field>
+        <field name="arch" type="xml">
+            <form string="Branch">
+                <header>
+                    <button name="action_geolocate" string="Geolocate Address" type="object"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" invisible="product_line_ids">
+                        <strong>This branch has no menu lines:</strong> it sells every product available in the POS.
+                        Add menu lines to restrict what this branch sells.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Branch name"/></h1>
+                    </div>
+                    <group>
+                        <group string="General">
+                            <field name="code"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="warehouse_id"/>
+                            <field name="partner_id"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="hide_out_of_stock"/>
+                        </group>
+                        <group string="Hours &amp; Location">
+                            <field name="open_from" widget="float_time"/>
+                            <field name="open_to" widget="float_time"/>
+                            <field name="tz"/>
+                            <field name="latitude"/>
+                            <field name="longitude"/>
+                            <field name="delivery_radius_km"/>
+                            <field name="delivery_fee"/>
+                            <field name="delivery_product_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Delivery Zones" name="zones">
+                            <field name="zone_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="radius_km"/>
+                                    <field name="center_latitude"/>
+                                    <field name="center_longitude"/>
+                                    <field name="keywords"/>
+                                    <field name="delivery_fee"/>
+                                    <field name="polygon"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Menu, Prices &amp; Stock" name="menu">
+                            <div class="text-muted mb-2">An empty menu means every POS product is available in this branch.</div>
+                            <field name="product_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="price"/>
+                                    <field name="is_available"/>
+                                    <field name="is_86"/>
+                                    <field name="description"/>
+                                    <field name="qty_available"/>
+                                    <field name="free_qty"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="POS Registers" name="pos">
+                            <field name="pos_config_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="is_call_center_register"/>
+                                    <field name="call_center_channel"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Staff" name="staff">
+                            <group>
+                                <field name="manager_user_ids" widget="many2many_tags"/>
+                                <field name="user_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_call_center_branch_search" model="ir.ui.view">
+        <field name="name">call.center.branch.search</field>
+        <field name="model">call.center.branch</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="warehouse_id"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_call_center_branch" model="ir.actions.act_window">
+        <field name="name">Branches</field>
+        <field name="res_model">call.center.branch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Branch menu & stock visibility -->
+    <record id="view_call_center_branch_product_list" model="ir.ui.view">
+        <field name="name">call.center.branch.product.list</field>
+        <field name="model">call.center.branch.product</field>
+        <field name="arch" type="xml">
+            <list string="Branch Stock">
+                <field name="branch_id"/>
+                <field name="product_id"/>
+                <field name="product_description" optional="show"/>
+                <field name="price"/>
+                <field name="qty_available"/>
+                <field name="free_qty"/>
+                <field name="is_available"/>
+                <field name="is_86"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_call_center_branch_product_form" model="ir.ui.view">
+        <field name="name">call.center.branch.product.form</field>
+        <field name="model">call.center.branch.product</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="branch_id"/>
+                            <field name="product_id"/>
+                            <field name="price"/>
+                        </group>
+                        <group>
+                            <field name="is_available"/>
+                            <field name="is_86"/>
+                            <field name="qty_available"/>
+                            <field name="free_qty"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                        <field name="product_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_call_center_branch_product_search" model="ir.ui.view">
+        <field name="name">call.center.branch.product.search</field>
+        <field name="model">call.center.branch.product</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="branch_id"/>
+                <filter string="Sold in Branch" name="available" domain="[('is_available', '=', True), ('is_86', '=', False)]"/>
+                <filter string="86'd" name="is_86" domain="[('is_86', '=', True)]"/>
+                <group>
+                    <filter string="Branch" name="group_branch" context="{'group_by': 'branch_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_call_center_branch_product" model="ir.actions.act_window">
+        <field name="name">Branch Stock &amp; Menu</field>
+        <field name="res_model">call.center.branch.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_branch': 1}</field>
+    </record>
+</odoo>

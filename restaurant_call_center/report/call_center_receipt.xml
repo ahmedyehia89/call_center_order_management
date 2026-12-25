@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_call_center_receipt_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="tz" t-value="o.branch_id.tz or 'UTC'"/>
+                <div class="page" style="font-size:12px;">
+                    <div style="text-align:center;font-weight:bold;"><t t-esc="o.company_id.name"/></div>
+                    <div t-if="o.company_id.phone" style="text-align:center;"><t t-esc="o.company_id.phone"/></div>
+                    <div style="text-align:center;"><t t-esc="o.branch_id.name"/> <t t-if="o.branch_id.phone">- <t t-esc="o.branch_id.phone"/></t></div>
+                    <hr/>
+                    <div><strong><t t-esc="_('Order')"/>:</strong> <t t-esc="o.name"/></div>
+                    <div><strong><t t-esc="_('Date')"/>:</strong>
+                        <t t-esc="o.with_context(tz=tz).date_order"/>
+                    </div>
+                    <div><t t-esc="_('Order Type')"/>: <t t-esc="dict(o._fields['order_type'].selection).get(o.order_type)"/></div>
+                    <div><t t-esc="_('Customer')"/>: <t t-esc="o.partner_id.name"/></div>
+                    <div t-if="o.partner_id.phone"><t t-esc="_('Phone')"/>: <t t-esc="o.partner_id.phone"/></div>
+                    <div t-if="o.order_type == 'delivery'"><t t-esc="_('Delivery Address')"/>: <t t-esc="o.delivery_address or ''"/></div>
+                    <hr/>
+                    <t t-foreach="o.line_ids.filtered(lambda l: not l.combo_parent_id)" t-as="line">
+                        <div>
+                            <t t-esc="line.qty"/> x <t t-esc="line.product_id.display_name"/>
+                            - <t t-esc="line.price_unit"/>
+                            = <t t-esc="line.total"/>
+                        </div>
+                    </t>
+                    <hr/>
+                    <div><t t-esc="_('Untaxed')"/>: <t t-esc="o.amount_untaxed"/></div>
+                    <div><t t-esc="_('Tax')"/>: <t t-esc="o.amount_tax"/></div>
+                    <div><strong><t t-esc="_('Total')"/>: <t t-esc="o.amount_total"/></strong></div>
+                    <div t-if="o.expected_payment_method_id"><t t-esc="_('Expected Payment Method')"/>: <t t-esc="o.expected_payment_method_id.name"/></div>
+                    <div><t t-esc="_('Courier')"/>: <t t-esc="o.courier_name or _('not assigned')"/>
+                        <t t-if="o.courier_phone"> - <t t-esc="o.courier_phone"/></t>
+                    </div>
+                    <div><t t-esc="_('Taken by')"/>: <t t-esc="o.cc_agent_id.name or o.agent_id.name"/></div>
+                    <hr/>
+                    <div style="text-align:center;"><t t-esc="_('This is not a tax invoice')"/></div>
+                </div>
+            </t>
+        </t>
+    </template>
+    <template id="report_call_center_receipt">
+        <t t-call="restaurant_call_center.report_call_center_receipt_document"/>
+    </template>
+    <record id="action_report_call_center_receipt" model="ir.actions.report">
+        <field name="name">Call Center Receipt</field>
+        <field name="model">call.center.order</field>
+        <field name="report_name">restaurant_call_center.report_call_center_receipt</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="print_report_name">(object.name or 'Receipt')</field>
+        <field name="paperformat_id" ref="paperformat_call_center_receipt"/>
+    </record>
+</odoo>

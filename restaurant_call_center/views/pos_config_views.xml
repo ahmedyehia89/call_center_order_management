@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bug D: extend the standard POS configuration form; no root view of pos.config is defined here. -->
+    <record id="pos_config_view_form_call_center" model="ir.ui.view">
+        <field name="name">pos.config.form.call.center</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Call Center" name="call_center">
+                    <group>
+                        <field name="is_call_center_register"/>
+                        <field name="call_center_branch_id" invisible="not is_call_center_register"
+                               required="is_call_center_register"/>
+                        <field name="call_center_channel" invisible="not is_call_center_register"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Standard list and form views are reused: the action names no view. -->
+    <record id="action_pos_config_call_center" model="ir.actions.act_window">
+        <field name="name">POS Registers (Call Center)</field>
+        <field name="res_model">pos.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_call_center_register', '=', True)]</field>
+        <field name="context">{'default_is_call_center_register': True}</field>
+    </record>
+</odoo>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_call_center_agent_list" model="ir.ui.view">
+        <field name="name">call.center.agent.list</field>
+        <field name="model">call.center.agent</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="branch_ids" widget="many2many_tags"/>
+                <field name="has_code"/>
+                <field name="is_locked"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_call_center_agent_form" model="ir.ui.view">
+        <field name="name">call.center.agent.form</field>
+        <field name="model">call.center.agent</field>
+        <field name="arch" type="xml">
+            <form string="Call Center Employee">
+                <header>
+                    <button name="action_set_code" string="Set Code" type="object" class="btn-primary"
+                            groups="restaurant_call_center.group_call_center_manager"/>
+                    <button name="action_unlock" string="Unlock" type="object" invisible="not is_locked"
+                            groups="restaurant_call_center.group_call_center_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="is_locked" invisible="1"/>
+                    <h1><field name="name" placeholder="Employee name"/></h1>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="has_code"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="branch_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_call_center_agent" model="ir.actions.act_window">
+        <field name="name">Employees</field>
+        <field name="res_model">call.center.agent</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_call_center_agent_session_list" model="ir.ui.view">
+        <field name="name">call.center.agent.session.list</field>
+        <field name="model">call.center.agent.session</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="agent_id"/>
+                <field name="user_id"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="last_activity"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_call_center_agent_session" model="ir.actions.act_window">
+        <field name="name">Employee Sessions</field>
+        <field name="res_model">call.center.agent.session</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_call_center_agent_code_wizard_form" model="ir.ui.view">
+        <field name="name">call.center.agent.code.wizard.form</field>
+        <field name="model">call.center.agent.code.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Set Employee Code">
+                <group>
+                    <field name="agent_id"/>
+                    <field name="code" password="True" placeholder="4 to 8 digits"/>
+                    <field name="code_confirm" password="True"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Save Code" type="object" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- D10: manager-only action applying the current SLA parameters to the open complaints -->
+    <record id="server_action_recompute_sla" model="ir.actions.server">
+        <field name="name">Recompute SLA Deadlines (open complaints)</field>
+        <field name="model_id" ref="model_call_center_complaint"/>
+        <field name="binding_model_id" ref="model_call_center_complaint"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('restaurant_call_center.group_call_center_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_recompute_sla_deadline()</field>
+    </record>
+</odoo>

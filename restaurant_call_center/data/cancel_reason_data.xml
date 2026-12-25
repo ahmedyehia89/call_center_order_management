@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cancel_reason_customer_changed_mind" model="call.center.cancel.reason">
+        <field name="name">Customer changed their mind</field>
+        <field name="code">customer_changed_mind</field>
+        <field name="sequence">10</field>
+        <field name="side">both</field>
+    </record>
+    <record id="cancel_reason_duplicate" model="call.center.cancel.reason">
+        <field name="name">Duplicate order</field>
+        <field name="code">duplicate</field>
+        <field name="sequence">20</field>
+        <field name="side">both</field>
+    </record>
+    <record id="cancel_reason_wrong_address" model="call.center.cancel.reason">
+        <field name="name">Wrong or unreachable address</field>
+        <field name="code">wrong_address</field>
+        <field name="sequence">30</field>
+        <field name="side">both</field>
+    </record>
+    <record id="cancel_reason_customer_unreachable" model="call.center.cancel.reason">
+        <field name="name">Customer not reachable</field>
+        <field name="code">customer_unreachable</field>
+        <field name="sequence">40</field>
+        <field name="side">both</field>
+    </record>
+    <record id="cancel_reason_out_of_stock" model="call.center.cancel.reason">
+        <field name="name">Item out of stock</field>
+        <field name="code">out_of_stock</field>
+        <field name="sequence">50</field>
+        <field name="side">branch</field>
+    </record>
+    <record id="cancel_reason_branch_closed" model="call.center.cancel.reason">
+        <field name="name">Branch closed / too busy</field>
+        <field name="code">branch_closed</field>
+        <field name="sequence">60</field>
+        <field name="side">branch</field>
+    </record>
+    <record id="cancel_reason_out_of_zone" model="call.center.cancel.reason">
+        <field name="name">Address outside delivery zone</field>
+        <field name="code">out_of_zone</field>
+        <field name="sequence">70</field>
+        <field name="side">both</field>
+    </record>
+    <record id="cancel_reason_prank" model="call.center.cancel.reason">
+        <field name="name">Prank / test call</field>
+        <field name="code">prank</field>
+        <field name="sequence">80</field>
+        <field name="side">call_center</field>
+    </record>
+    <record id="cancel_reason_other" model="call.center.cancel.reason">
+        <field name="name">Other</field>
+        <field name="code">other</field>
+        <field name="sequence">90</field>
+        <field name="side">both</field>
+    </record>
+    <record id="cancel_reason_pos" model="call.center.cancel.reason">
+        <field name="name">Cancelled from the POS</field>
+        <field name="code">pos</field>
+        <field name="sequence">200</field>
+        <field name="side">branch</field>
+    </record>
+</odoo>

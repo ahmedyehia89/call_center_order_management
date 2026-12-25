@@ -1,0 +1,3392 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* restaurant_call_center
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 22:01+0000\n"
+"PO-Revision-Date: 2026-12-22 22:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: restaurant_call_center
+#: model:ir.module.module,description:base.module_restaurant_call_center
+msgid ""
+"\n"
+"Restaurant Call Center Order Management\n"
+"=======================================\n"
+"* Unified agent console (caller lookup, saved addresses, branch-aware menu & cart)\n"
+"* Smart branch routing with delivery zones, mandatory override reason\n"
+"* Branch-level stock visibility, product descriptions, payment method, dual notes\n"
+"* Scheduled orders, dedicated call-center POS registers, queue when no session is open\n"
+"* Live status tracking, courier details, two-way cancellation with reasons wizard\n"
+"* Complaints with SLA (kanban/list/form), supervisor dashboard, caller-ID webhook\n"
+msgstr ""
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "\"%(product)s\" is not available in %(branch)s."
+msgstr "\"%(product)s\" غير متاح في %(branch)s."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "%(count)s orders"
+msgstr "%(count)s طلب"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "%(label)s - DUE %(time)s"
+msgstr "%(label)s - موعد التسليم %(time)s"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "%(name)s (closed) - %(open)s open"
+msgstr "%(name)s (مغلق) - %(open)s مفتوح"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "%(name)s - %(open)s open"
+msgstr "%(name)s - %(open)s مفتوح"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/branch.py:0
+msgid "%(reason)s (tie-break: %(rule)s)"
+msgstr "%(reason)s (عند التساوي: %(rule)s)"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "%(reason)s - %(dist).1f km"
+msgstr "%(reason)s - %(dist).1f كم"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/branch.py:0
+msgid "%s - branch is currently closed"
+msgstr "%s - الفرع مغلق حالياً"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/config_parameter.py:0
+msgid "%s must be a number of hours."
+msgstr "%s يجب أن يكون عدد ساعات."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/config_parameter.py:0
+msgid "%s must be positive."
+msgstr "%s يجب أن يكون موجباً."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "(%(count)s orders)"
+msgstr "(%(count)s طلب)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_zone__radius_km
+msgid "0 = use the branch default radius."
+msgstr "0 = استخدم نصف قطر الفرع الافتراضي."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch_product__price
+msgid "0 = use the product sales price."
+msgstr "0 = استخدم سعر بيع المنتج."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "30 days"
+msgstr "30 يوماً"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_agent_code_wizard_form
+msgid "4 to 8 digits"
+msgstr "من 4 إلى 8 أرقام"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_agent_code_wizard__code
+msgid "4 to 8 digits."
+msgstr "من 4 إلى 8 أرقام."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "7 days"
+msgstr "7 أيام"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_product_search
+msgid "86'd"
+msgstr "نفد (86)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__is_86
+msgid "86'd (Out of Stock)"
+msgstr "نفد من الفرع (86)"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "90 days"
+msgstr "90 يوماً"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid ""
+"<strong>This branch has no menu lines:</strong> it sells every product available in the POS.\n"
+"                        Add menu lines to restrict what this branch sells."
+msgstr ""
+"<strong>لا توجد أصناف في قائمة هذا الفرع:</strong> الفرع يبيع كل منتجات نقطة"
+" البيع. أضف أصنافاً لتقييد ما يبيعه الفرع."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "A customer with this phone already exists: %s"
+msgstr "يوجد عميل بنفس رقم الهاتف: %s"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "A delivery address is required for delivery orders."
+msgstr "عنوان التوصيل مطلوب لطلبات التوصيل."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "A reason is mandatory to override the routed branch."
+msgstr "السبب إلزامي عند تغيير الفرع المقترح."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "A reason is mandatory when the routed branch is overridden."
+msgstr "السبب إلزامي عند تغيير الفرع المقترح."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__message_needaction
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__message_needaction
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__active
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__active
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__active
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__active
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Active"
+msgstr "نشط"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_ids
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_exception_decoration
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_plans_ids
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_state
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_type_icon
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Add at least one item to the order."
+msgstr "أضف صنفاً واحداً على الأقل للطلب."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__note
+msgid "Additional Notes"
+msgstr "ملاحظات إضافية"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/wizards/cancel_wizard.py:0
+msgid "Additional notes are mandatory to cancel an order."
+msgstr "الملاحظات الإضافية إلزامية لإلغاء الطلب."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__delivery_address
+msgid "Address"
+msgstr "العنوان"
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_out_of_zone
+msgid "Address outside delivery zone"
+msgstr "العنوان خارج منطقة التوصيل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__agent_id
+#: model:res.groups,name:restaurant_call_center.group_call_center_agent
+msgid "Agent"
+msgstr "الموظف"
+
+#. module: restaurant_call_center
+#: model:ir.actions.client,name:restaurant_call_center.action_call_center_console
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__source__console
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_console
+msgid "Agent Console"
+msgstr "وحدة تحكم الموظف"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__employee_id
+msgid "Agent Employee"
+msgstr "موظف المركز"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__agent_id
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_search
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Agent Login"
+msgstr "حساب الدخول"
+
+#. module: restaurant_call_center
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_orders_all
+msgid "All Orders"
+msgstr "كل الطلبات"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "All categories"
+msgstr "كل التصنيفات"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__branch_ids
+msgid "Allowed Branches"
+msgstr "الفروع المسموحة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_partner__call_center_alt_phone
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_users__call_center_alt_phone
+msgid "Alternative Phone"
+msgstr "هاتف بديل"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Alternative phone"
+msgstr "هاتف بديل"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid "An empty menu means every POS product is available in this branch."
+msgstr "القائمة الفارغة تعني أن كل منتجات نقطة البيع متاحة في هذا الفرع."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Answer"
+msgstr "رد"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_override_form
+msgid "Apply Override"
+msgstr "تطبيق التغيير"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_agent_form
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__keywords
+msgid "Area Keywords"
+msgstr "كلمات مفتاحية للمنطقة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__user_id
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_search
+msgid "Assignee"
+msgstr "المسؤول"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__sla_state__at_risk
+msgid "At Risk"
+msgstr "معرّضة للخطر"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__message_attachment_count
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__message_attachment_count
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__state__auto_closed
+msgid "Auto-closed"
+msgstr "أُغلقت تلقائياً"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Auto-route Branch"
+msgstr "توجيه تلقائي للفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__free_qty
+msgid "Available"
+msgstr "المتاح"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__side
+msgid "Available For"
+msgstr "متاح لـ"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__available_payment_method_ids
+msgid "Available Payment Methods"
+msgstr "طرق الدفع المتاحة"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_list
+msgid "Avg"
+msgstr "المتوسط"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Avg handling (min)"
+msgstr "متوسط مدة المكالمة (دقيقة)"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Avg min"
+msgstr "متوسط الدقائق"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__branch_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__branch_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__branch_id
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_cancel_wizard__side__branch
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_product_search
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_search
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Branch & Payment"
+msgstr "الفرع والدفع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__partner_id
+msgid "Branch Address"
+msgstr "عنوان الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__description
+msgid "Branch Description"
+msgstr "وصف الفرع"
+
+#. module: restaurant_call_center
+#: model:res.groups,name:restaurant_call_center.group_call_center_branch_manager
+msgid "Branch Manager"
+msgstr "مدير الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__manager_user_ids
+msgid "Branch Managers"
+msgstr "مديرو الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__product_line_ids
+msgid "Branch Menu"
+msgstr "قائمة الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_branch_orders
+msgid "Branch Orders"
+msgstr "طلبات الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_branch_orders
+msgid "Branch Orders (Receiving)"
+msgstr "طلبات الفرع (المستلمة)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__branch_override
+msgid "Branch Overridden"
+msgstr "تم تغيير الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__price
+msgid "Branch Price"
+msgstr "سعر الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__user_ids
+msgid "Branch Staff"
+msgstr "موظفو الفرع"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_product_list
+msgid "Branch Stock"
+msgstr "مخزون الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_branch_product
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_branch_stock
+msgid "Branch Stock & Menu"
+msgstr "مخزون وقائمة الفرع"
+
+#. module: restaurant_call_center
+#: model:res.groups,name:restaurant_call_center.group_call_center_branch_user
+msgid "Branch User"
+msgstr "مستخدم الفرع"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/wizards/branch_override_wizard.py:0
+msgid "Branch changed from %(old)s to %(new)s. Reason: %(reason)s"
+msgstr "تم تغيير الفرع من %(old)s إلى %(new)s. السبب: %(reason)s"
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_branch_closed
+msgid "Branch closed / too busy"
+msgstr "الفرع مغلق أو مزدحم"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid "Branch name"
+msgstr "اسم الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_cancel_reason__side__branch
+msgid "Branch only"
+msgstr "الفرع فقط"
+
+#. module: restaurant_call_center
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_branch
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_config_branches
+msgid "Branches"
+msgstr "الفروع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__sla_state__breached
+msgid "Breached"
+msgstr "تم تجاوزها"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "CC %(name)s - %(type)s"
+msgstr "مركز الاتصال %(name)s - %(type)s"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_delivery_address
+msgid "CC Address"
+msgstr "عنوان الطلب"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_courier_name
+msgid "CC Courier"
+msgstr "مندوب الطلب"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_courier_phone
+msgid "CC Courier Phone"
+msgstr "هاتف المندوب"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_customer_note
+msgid "CC Customer Note"
+msgstr "ملاحظة العميل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_internal_note
+msgid "CC Internal Note"
+msgstr "ملاحظة داخلية"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_partner_form_call_center
+msgid "CC Orders"
+msgstr "طلبات المركز"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_is_scheduled
+msgid "CC Scheduled"
+msgstr "طلب مجدول"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_scheduled_datetime
+msgid "CC Scheduled For"
+msgstr "موعد الطلب المجدول"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_state
+msgid "CC Status"
+msgstr "حالة طلب المركز"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__call_id
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_form
+msgid "Call"
+msgstr "المكالمة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_cancel_wizard__side__call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__cancelled_from__call_center
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_root
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.pos_config_view_form_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_partner_form_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_pos_order_form_call_center
+msgid "Call Center"
+msgstr "مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_cancel_reason__side__both
+msgid "Call Center & Branch"
+msgstr "مركز الاتصال والفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_branch
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_config__call_center_branch_id
+msgid "Call Center Branch"
+msgstr "فرع مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_branch_product
+msgid "Call Center Branch Menu Item"
+msgstr "صنف في قائمة الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_call
+msgid "Call Center Call"
+msgstr "مكالمة مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_cancel_reason
+msgid "Call Center Cancellation Reason"
+msgstr "سبب إلغاء"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_config__call_center_channel
+msgid "Call Center Channel"
+msgstr "قناة مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_complaint
+msgid "Call Center Complaint"
+msgstr "شكوى مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_partner__call_center_complaint_count
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_users__call_center_complaint_count
+msgid "Call Center Complaint Count"
+msgstr "عدد شكاوى مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_zone
+msgid "Call Center Delivery Zone"
+msgstr "منطقة توصيل"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_agent
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_agent_form
+msgid "Call Center Employee"
+msgstr "موظف مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_bus_mixin
+msgid "Call Center Helpers (bus, groups)"
+msgstr "أدوات مساعدة لمركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:res.groups,name:restaurant_call_center.group_call_center_manager
+msgid "Call Center Manager"
+msgstr "مدير مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_partner__call_center_note
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_users__call_center_note
+msgid "Call Center Notes"
+msgstr "ملاحظات مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_order
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__call_center_order_id
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Call Center Order"
+msgstr "طلب مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_partner__call_center_order_count
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_users__call_center_order_count
+msgid "Call Center Order Count"
+msgstr "عدد طلبات مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_order_line
+msgid "Call Center Order Line"
+msgstr "سطر طلب"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/res_partner.py:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_partner__call_center_order_ids
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_users__call_center_order_ids
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_list
+msgid "Call Center Orders"
+msgstr "طلبات مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_name
+msgid "Call Center Ref"
+msgstr "مرجع مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_order_type
+msgid "Call Center Type"
+msgstr "نوع طلب المركز"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_agent_session
+msgid "Call Center Working Session"
+msgstr "جلسة عمل مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_cancel_reason__side__call_center
+msgid "Call Center only"
+msgstr "مركز الاتصال فقط"
+
+#. module: restaurant_call_center
+#: model:ir.actions.server,name:restaurant_call_center.ir_cron_close_idle_agent_sessions_ir_actions_server
+msgid "Call Center: close idle employee sessions"
+msgstr "مركز الاتصال: إغلاق جلسات الموظفين الخاملة"
+
+#. module: restaurant_call_center
+#: model:ir.actions.server,name:restaurant_call_center.ir_cron_sweep_calls_ir_actions_server
+msgid "Call Center: mark missed calls and close stale calls"
+msgstr "مركز الاتصال: تحديد المكالمات الفائتة وإغلاق المكالمات المعلقة"
+
+#. module: restaurant_call_center
+#: model:ir.actions.server,name:restaurant_call_center.ir_cron_push_queued_orders_ir_actions_server
+msgid "Call Center: push queued and due scheduled orders to POS"
+msgstr ""
+"مركز الاتصال: إرسال الطلبات المنتظرة والمجدولة المستحقة إلى نقطة البيع"
+
+#. module: restaurant_call_center
+#: model:ir.module.module,summary:base.module_restaurant_call_center
+msgid ""
+"Call center console, branch routing, POS/KDS push, complaints and supervisor"
+" dashboard for restaurants"
+msgstr ""
+"وحدة تحكم مركز الاتصال، توجيه الفروع، إرسال لنقطة البيع والمطبخ، الشكاوى "
+"ولوحة المشرف للمطاعم"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/call_log.py:0
+msgid "Call not found."
+msgstr "المكالمة غير موجودة."
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_form
+msgid "Call notes..."
+msgstr "ملاحظات المكالمة..."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Caller Lookup"
+msgstr "البحث عن المتصل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__phone
+msgid "Caller Number"
+msgstr "رقم المتصل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__source__webhook
+msgid "Caller-ID Webhook"
+msgstr "ويب هوك هوية المتصل"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_call
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_calls
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_list
+msgid "Calls"
+msgstr "المكالمات"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_pivot
+msgid "Calls Analysis"
+msgstr "تحليل المكالمات"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_calls_analysis
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_dashboard_calls
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_graph
+msgid "Calls per Agent"
+msgstr "المكالمات لكل موظف"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_cancel_wizard
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_pos_order_form_call_center
+msgid "Cancel Call Center Order"
+msgstr "إلغاء طلب مركز الاتصال"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_cancel_wizard_form
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Cancel Order"
+msgstr "إلغاء الطلب"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Cancellation"
+msgstr "الإلغاء"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__cancel_note
+msgid "Cancellation Notes"
+msgstr "ملاحظات الإلغاء"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__cancel_reason_id
+msgid "Cancellation Reason"
+msgstr "سبب الإلغاء"
+
+#. module: restaurant_call_center
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_cancel_reason
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_config_reasons
+msgid "Cancellation Reasons"
+msgstr "أسباب الإلغاء"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__state__cancelled
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__cancelled_by_id
+msgid "Cancelled By"
+msgstr "ألغاه"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__cancelled_from
+msgid "Cancelled From"
+msgstr "ألغي من"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__cancelled_date
+msgid "Cancelled On"
+msgstr "تاريخ الإلغاء"
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_pos
+msgid "Cancelled from the POS"
+msgstr "أُلغي من نقطة البيع"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Cancelled from the POS by %s."
+msgstr "ألغاه %s من نقطة البيع."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Cancelled: %(reason)s"
+msgstr "ملغي: %(reason)s"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Cart"
+msgstr "السلة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__center_latitude
+msgid "Center Latitude"
+msgstr "خط عرض المركز"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__center_longitude
+msgid "Center Longitude"
+msgstr "خط طول المركز"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Choose the receiving branch."
+msgstr "اختر الفرع المستلم."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "Choose the scheduled date and time."
+msgstr "اختر تاريخ ووقت الطلب المجدول."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "City"
+msgstr "المدينة"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Close customer"
+msgstr "إغلاق العميل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_agent_session__state__closed
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__state__closed
+msgid "Closed"
+msgstr "مغلقة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__closed_without_resolution
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__sla_state__unresolved
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_search
+msgid "Closed Without Resolution"
+msgstr "أُغلقت بدون حل"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Closed without resolution"
+msgstr "أُغلقت بدون حل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__open_to
+msgid "Closes At"
+msgstr "يغلق الساعة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__code
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__code
+msgid "Code"
+msgstr "الكود"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__code_hash
+msgid "Code Hash"
+msgstr "بصمة الكود"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__code_salt
+msgid "Code Salt"
+msgstr "ملح الكود"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__has_code
+msgid "Code Set"
+msgstr "تم تعيين الكود"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_zone__keywords
+msgid "Comma separated area/district names matched against the address text."
+msgstr "أسماء المناطق مفصولة بفواصل وتُطابق مع نص العنوان."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__company_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__company_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__company_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__company_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__company_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__company_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__outcome__complaint
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_form
+msgid "Complaint"
+msgstr "شكوى"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__complaint_count
+msgid "Complaint Count"
+msgstr "عدد الشكاوى"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "Complaint logged"
+msgstr "تم تسجيل الشكوى"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+#: code:addons/restaurant_call_center/models/res_partner.py:0
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_complaint
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__complaint_ids
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_complaints
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_list
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_partner_form_call_center
+msgid "Complaints"
+msgstr "الشكاوى"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_pivot
+msgid "Complaints Analysis"
+msgstr "تحليل الشكاوى"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_graph
+msgid "Complaints by State"
+msgstr "الشكاوى حسب الحالة"
+
+#. module: restaurant_call_center
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_config
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Confirm & Send to Branch"
+msgstr "تأكيد وإرسال للفرع"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_cancel_wizard_form
+msgid "Confirm Cancellation"
+msgstr "تأكيد الإلغاء"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_code_wizard__code_confirm
+msgid "Confirm Code"
+msgstr "تأكيد الكود"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Conversion %"
+msgstr "نسبة التحويل %"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__converted_rate
+msgid "Conversion (%)"
+msgstr "نسبة التحويل (%)"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_search
+msgid "Converted"
+msgstr "تحوّلت لطلب"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__courier_name
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Courier"
+msgstr "المندوب"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__courier_phone
+msgid "Courier Phone"
+msgstr "هاتف المندوب"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Create Customer"
+msgstr "إنشاء عميل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_code_wizard__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__create_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Created from order %s (repeat order)."
+msgstr "أُنشئ من الطلب %s (تكرار طلب)."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_code_wizard__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__create_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__severity__critical
+msgid "Critical"
+msgstr "حرجة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__currency_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__current_branch_id
+msgid "Current Branch"
+msgstr "الفرع الحالي"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__partner_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__partner_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__partner_id
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Customer"
+msgstr "العميل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__customer_note
+msgid "Customer Note"
+msgstr "ملاحظة العميل"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/complaint.py:0
+msgid "Customer and subject are required."
+msgstr "العميل والموضوع مطلوبان."
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_customer_changed_mind
+msgid "Customer changed their mind"
+msgstr "العميل غيّر رأيه"
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_customer_unreachable
+msgid "Customer not reachable"
+msgstr "لا يمكن الوصول للعميل"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Customer note"
+msgstr "ملاحظة العميل"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Customer notes"
+msgstr "ملاحظات العميل"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Customer request..."
+msgstr "طلب العميل..."
+
+#. module: restaurant_call_center
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_dashboard
+msgid "Dashboard"
+msgstr "لوحة المتابعة"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__delivery_radius_km
+msgid "Default Delivery Radius (km)"
+msgstr "نصف قطر التوصيل الافتراضي (كم)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__state__delivered
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Delivered"
+msgstr "تم التسليم"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__order_type__delivery
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Delivery"
+msgstr "توصيل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__pos_config__call_center_channel__both
+msgid "Delivery & Pickup"
+msgstr "توصيل واستلام"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__delivery_partner_id
+msgid "Delivery Address"
+msgstr "عنوان التوصيل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__zone_ids
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid "Delivery Zones"
+msgstr "مناطق التوصيل"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Delivery address"
+msgstr "عنوان التوصيل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__pos_config__call_center_channel__delivery
+msgid "Delivery only"
+msgstr "توصيل فقط"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/branch.py:0
+msgid "Delivery zone match"
+msgstr "العنوان داخل منطقة التوصيل"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__description
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__description
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__description
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_agent_code_wizard_form
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_override_form
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_cancel_wizard_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Dismiss"
+msgstr "تجاهل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_code_wizard__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_bus_mixin__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_ir_config_parameter__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_config__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_session__display_name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__state__done
+msgid "Done"
+msgstr "منتهية"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_duplicate
+msgid "Duplicate order"
+msgstr "طلب مكرر"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_code_wizard__agent_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__agent_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__cc_agent_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__cc_agent_id
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_search
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: restaurant_call_center
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_agent_session
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_config_sessions
+msgid "Employee Sessions"
+msgstr "جلسات الموظفين"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Employee Sign-in"
+msgstr "تسجيل الموظف"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_agent_form
+msgid "Employee name"
+msgstr "اسم الموظف"
+
+#. module: restaurant_call_center
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_agent
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_config_agents
+msgid "Employees"
+msgstr "الموظفون"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_zone__center_latitude
+msgid "Empty = branch latitude."
+msgstr "فارغ = خط عرض الفرع."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_zone__center_longitude
+msgid "Empty = branch longitude."
+msgstr "فارغ = خط طول الفرع."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_agent__branch_ids
+msgid "Empty = the employee may take orders for every branch."
+msgstr "فارغ = يمكن للموظف أخذ طلبات كل الفروع."
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_form
+msgid "End Call"
+msgstr "إنهاء المكالمة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "End call"
+msgstr "إنهاء المكالمة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "End session"
+msgstr "إنهاء الجلسة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__end_datetime
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__end_datetime
+msgid "Ended"
+msgstr "انتهت"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Enter a valid phone number (digits only, at least 6)."
+msgstr "أدخل رقم هاتف صحيح (أرقام فقط، 6 على الأقل)."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__cc_payment_method_id
+msgid "Expected Payment (taken at the register)"
+msgstr "الدفع المتوقع (يُحصّل في الكاشير)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__expected_payment_method_id
+msgid "Expected Payment Method"
+msgstr "طريقة الدفع المتوقعة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Expected payment method (paid at the register)"
+msgstr "طريقة الدفع المتوقعة (تُحصّل في الكاشير)"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_cancel_wizard_form
+msgid "Explain why the order is cancelled..."
+msgstr "اشرح سبب إلغاء الطلب..."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__external_ref
+msgid "External Call ID"
+msgstr "رقم المكالمة الخارجي"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__push_state__failed
+msgid "Failed"
+msgstr "فشل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__failed_attempts
+msgid "Failed Attempts"
+msgstr "محاولات فاشلة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__message_follower_ids
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__message_follower_ids
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__message_partner_ids
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__message_partner_ids
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid "General"
+msgstr "عام"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid "Geolocate Address"
+msgstr "تحديد موقع العنوان"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__duration_minutes
+msgid "Handling Time (min)"
+msgstr "مدة المكالمة (دقيقة)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__has_message
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__has_message
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__hide_out_of_stock
+msgid "Hide Out-of-Stock Items"
+msgstr "إخفاء الأصناف غير المتوفرة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch__hide_out_of_stock
+msgid ""
+"Hide stock-tracked products whose available quantity is zero or less in this"
+" branch warehouse."
+msgstr ""
+"إخفاء المنتجات المتتبعة مخزنياً التي كميتها المتاحة صفر أو أقل في مخزن "
+"الفرع."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__severity__high
+msgid "High"
+msgstr "عالية"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid "Hours & Location"
+msgstr "المواعيد والموقع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_code_wizard__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_bus_mixin__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_ir_config_parameter__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_config__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_order__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_session__id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_res_partner__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_exception_icon
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_complaint__activity_exception_icon
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch__message_needaction
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_complaint__message_needaction
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch__message_has_error
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_complaint__message_has_error
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__order_timing__immediate
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Immediate"
+msgstr "فوري"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__state__in_progress
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__state__in_progress
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Incoming call"
+msgstr "مكالمة واردة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__expected_payment_method_id
+#: model:ir.model.fields,help:restaurant_call_center.field_pos_order__cc_payment_method_id
+msgid ""
+"Informational: how the customer says he will pay. No payment is created; the"
+" payment is taken at the register."
+msgstr ""
+"للعلم فقط: طريقة الدفع التي ذكرها العميل. لا يتم إنشاء دفعة؛ يتم التحصيل في "
+"الكاشير."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__outcome__inquiry
+msgid "Inquiry"
+msgstr "استفسار"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__internal_note
+msgid "Internal Note (Branch)"
+msgstr "ملاحظة داخلية (للفرع)"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Internal note (for the branch)"
+msgstr "ملاحظة داخلية (للفرع)"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Internal note for the receiving branch..."
+msgstr "ملاحظة داخلية للفرع المستلم..."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/branch.py:0
+msgid "Invalid branch coordinates."
+msgstr "إحداثيات الفرع غير صحيحة."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/agent.py:0
+msgid "Invalid employee or code, or the employee is temporarily locked."
+msgstr "الموظف أو الكود غير صحيح، أو أن الموظف موقوف مؤقتاً."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Invalid status change: %(old)s -> %(new)s."
+msgstr "تغيير حالة غير صالح: %(old)s -> %(new)s."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__message_is_follower
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__message_is_follower
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_out_of_stock
+msgid "Item out of stock"
+msgstr "الصنف غير متوفر"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__line_ids
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Items"
+msgstr "الأصناف"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Items can only be changed while the order is a draft."
+msgstr "لا يمكن تعديل الأصناف إلا والطلب مسودة."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Items not available and skipped: %s"
+msgstr "أصناف غير متاحة تم تخطيها: %s"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Label (Home, Work...)"
+msgstr "الاسم (المنزل، العمل...)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__last_activity
+msgid "Last Activity"
+msgstr "آخر نشاط"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_code_wizard__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__write_uid
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_code_wizard__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__write_date
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "Last order cloned into the cart."
+msgstr "تم نسخ آخر طلب إلى السلة."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Last orders"
+msgstr "آخر الطلبات"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__latitude
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__latitude
+msgid "Latitude"
+msgstr "خط العرض"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__note
+msgid "Line Note"
+msgstr "ملاحظة السطر"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Line note"
+msgstr "ملاحظة السطر"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Live Orders"
+msgstr "الطلبات المباشرة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Load more products"
+msgstr "تحميل المزيد"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__is_locked
+msgid "Locked"
+msgstr "موقوف"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__locked_until
+msgid "Locked Until"
+msgstr "موقوف حتى"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Log Complaint"
+msgstr "تسجيل شكوى"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__longitude
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__longitude
+msgid "Longitude"
+msgstr "خط الطول"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__severity__low
+msgid "Low"
+msgstr "منخفضة"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Main address"
+msgstr "العنوان الرئيسي"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_override_form
+msgid "Mandatory reason for overriding the routed branch"
+msgstr "سبب إلزامي لتغيير الفرع المقترح"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__source__manual
+msgid "Manual"
+msgstr "يدوي"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__queue_reason__manual
+msgid "Manual retry"
+msgstr "إعادة محاولة يدوية"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Mark Delivered"
+msgstr "تم التسليم"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Mark Ready"
+msgstr "جاهز"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_complaint__activity_type_icon
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__severity__medium
+msgid "Medium"
+msgstr "متوسطة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Menu"
+msgstr "القائمة"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid "Menu, Prices & Stock"
+msgstr "القائمة والأسعار والمخزون"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__message_has_error
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__message_has_error
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__message_ids
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__message_ids
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__state__missed
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_search
+msgid "Missed"
+msgstr "فائتة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__my_activity_date_deadline
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_search
+msgid "My Complaints"
+msgstr "شكاواي"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Name"
+msgstr "الاسم"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/branch.py:0
+msgid "Nearest open branch (no delivery zone contains the address)"
+msgstr "أقرب فرع مفتوح (لا توجد منطقة توصيل تشمل العنوان)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__state__new
+msgid "New"
+msgstr "جديدة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__branch_id
+msgid "New Branch"
+msgstr "فرع جديد"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_code_wizard__code
+msgid "New Code"
+msgstr "كود جديد"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "New Customer"
+msgstr "عميل جديد"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_date_deadline
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_summary
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_type_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:res.groups.privilege,placeholder:restaurant_call_center.res_groups_privilege_call_center
+msgid "No"
+msgstr "لا"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__outcome__no_order
+msgid "No Order"
+msgstr "بدون طلب"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/call_log.py:0
+msgid "No branch"
+msgstr "بدون فرع"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/branch.py:0
+msgid "No branch is configured."
+msgstr "لم يتم إعداد أي فرع."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "No customer found."
+msgstr "لم يتم العثور على عميل."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid ""
+"No employee with a code is registered for this login. Ask a manager to "
+"create one."
+msgstr "لا يوجد موظف بكود مسجل لهذا الحساب. اطلب من المدير إنشاءه."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid ""
+"No open POS session for %s: the order is queued and will be sent "
+"automatically when a session opens."
+msgstr ""
+"لا توجد جلسة نقطة بيع مفتوحة لـ %s: الطلب في الانتظار وسيُرسل تلقائياً عند "
+"فتح جلسة."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "No order"
+msgstr "بدون طلب"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "No recent orders."
+msgstr "لا توجد طلبات حديثة."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "None"
+msgstr "لا يوجد"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__outcome__abandoned
+msgid "Not Ended by the Agent"
+msgstr "لم يُنهِها الموظف"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__push_state__not_pushed
+msgid "Not Sent"
+msgstr "لم يُرسل"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__note
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__message_needaction_counter
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__message_needaction_counter
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__message_has_error_counter
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__message_has_error_counter
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch__message_needaction_counter
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_complaint__message_needaction_counter
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch__message_has_error_counter
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_complaint__message_has_error_counter
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__qty_available
+msgid "On Hand"
+msgstr "المتوفر بالمخزن"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__sla_state__ok
+msgid "On Track"
+msgstr "في الموعد"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/mixin.py:0
+msgid "Only Call Center agents can use the console."
+msgstr "وحدة التحكم مخصصة لموظفي مركز الاتصال فقط."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/complaint.py:0
+msgid "Only Call Center managers can recompute SLA deadlines."
+msgstr "فقط مديرو مركز الاتصال يمكنهم إعادة حساب مواعيد اتفاقية الخدمة."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid ""
+"Only a Call Center Manager or the Branch Manager of %s can cancel this "
+"order."
+msgstr "فقط مدير مركز الاتصال أو مدير فرع %s يمكنه إلغاء هذا الطلب."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid ""
+"Only draft or cancelled orders can be deleted. Cancel the order instead."
+msgstr ""
+"يمكن حذف المسودات أو الطلبات الملغاة فقط. قم بإلغاء الطلب بدلاً من ذلك."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Only staff of the receiving branch can update the order status."
+msgstr "فقط موظفو الفرع المستلم يمكنهم تغيير حالة الطلب."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Only the receiving branch can assign or update the courier."
+msgstr "الفرع المستلم فقط يمكنه تعيين المندوب أو تحديثه."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_agent_session__state__open
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_search
+msgid "Open"
+msgstr "مفتوحة"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_pos_order_form_call_center
+msgid "Open Call Center Order"
+msgstr "فتح طلب مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__is_open_now
+msgid "Open Now"
+msgstr "مفتوح الآن"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__open_order_count
+msgid "Open Orders"
+msgstr "الطلبات المفتوحة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Open complaints"
+msgstr "شكاوى مفتوحة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Open session"
+msgstr "فتح الجلسة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__date_opened
+msgid "Opened On"
+msgstr "تاريخ الفتح"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__open_from
+msgid "Opens At"
+msgstr "يفتح الساعة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_zone__polygon
+msgid ""
+"Optional boundary as JSON list of [lat, lng] pairs, e.g. "
+"[[30.0,31.2],[30.1,31.2],[30.1,31.3]]. Takes precedence over the radius."
+msgstr ""
+"حدود اختيارية كقائمة JSON من أزواج [خط العرض، خط الطول]. تأخذ الأولوية على "
+"نصف القطر."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__order_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__order_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__order_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__order_id
+msgid "Order"
+msgstr "الطلب"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Order %s can no longer be cancelled."
+msgstr "لا يمكن إلغاء الطلب %s بعد الآن."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__order_count
+msgid "Order Count"
+msgstr "عدد الطلبات"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__date_order
+msgid "Order Date"
+msgstr "تاريخ الطلب"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Order Details"
+msgstr "تفاصيل الطلب"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__outcome__order
+msgid "Order Taken"
+msgstr "تم أخذ طلب"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__order_type
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Order Type"
+msgstr "نوع الطلب"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Order cancelled"
+msgstr "تم إلغاء الطلب"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Order cancelled from the POS by %s."
+msgstr "تم إلغاء الطلب من نقطة البيع بواسطة %s."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "Order cloned. Unavailable items skipped: "
+msgstr "تم نسخ الطلب. أصناف غير متاحة تم تخطيها: "
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "Order sent"
+msgstr "تم إرسال الطلب"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Order sent to POS \"%(config)s\" (session %(session)s)."
+msgstr "تم إرسال الطلب إلى نقطة البيع \"%(config)s\" (الجلسة %(session)s)."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid ""
+"Order taken by %(agent)s and sent to %(branch)s. Total (incl. tax): "
+"%(total)s"
+msgstr ""
+"استلم الطلب %(agent)s وأُرسل إلى %(branch)s. الإجمالي (شامل الضريبة): "
+"%(total)s"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_order
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__order_ids
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_orders
+msgid "Orders"
+msgstr "الطلبات"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_pivot
+msgid "Orders Analysis"
+msgstr "تحليل الطلبات"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_orders_analysis
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_dashboard_orders
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_graph
+msgid "Orders per Branch"
+msgstr "الطلبات لكل فرع"
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__state__out_for_delivery
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Out for Delivery"
+msgstr "خرج للتوصيل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__outcome
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_call_search
+msgid "Outcome"
+msgstr "النتيجة"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_override_form
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Override Branch"
+msgstr "تغيير الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__override_reason
+msgid "Override Reason"
+msgstr "سبب التغيير"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_branch_override_wizard
+msgid "Override Routed Branch"
+msgstr "تغيير الفرع المقترح"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch_product__description
+msgid "Overrides the product description in the call-center catalog."
+msgstr "يستبدل وصف المنتج في كتالوج مركز الاتصال."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__cancelled_from__pos
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "POS"
+msgstr "نقطة البيع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__push_error
+msgid "POS Error"
+msgstr "خطأ نقطة البيع"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "POS Failed"
+msgstr "فشل الإرسال لنقطة البيع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__pos_order_id
+msgid "POS Order"
+msgstr "طلب نقطة البيع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__pos_config_id
+msgid "POS Register"
+msgstr "نقطة البيع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__pos_config_ids
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_config_pos
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid "POS Registers"
+msgstr "نقاط البيع"
+
+#. module: restaurant_call_center
+#: model:ir.actions.act_window,name:restaurant_call_center.action_pos_config_call_center
+msgid "POS Registers (Call Center)"
+msgstr "نقاط البيع (مركز الاتصال)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__pos_session_id
+msgid "POS Session"
+msgstr "جلسة نقطة البيع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__push_state
+msgid "POS Status"
+msgstr "حالة الكاشير"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid ""
+"POS order %(pos)s is already %(state)s. Refund it from the POS instead."
+msgstr ""
+"طلب نقطة البيع %(pos)s بحالة %(state)s بالفعل. قم باسترجاعه من نقطة البيع."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/pos_order.py:0
+msgid "POS order %(pos)s was deleted by %(user)s."
+msgstr "تم حذف طلب نقطة البيع %(pos)s بواسطة %(user)s."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "POS send failed"
+msgstr "فشل الإرسال للكاشير"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Payment: %(method)s"
+msgstr "الدفع: %(method)s"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_call__converted_rate
+msgid ""
+"Per call: 100 when the call produced at least one confirmed order, otherwise"
+" 0. It is a per-call flag, so its average over a set of calls is the "
+"conversion rate in percent."
+msgstr ""
+"لكل مكالمة: 100 إذا نتج عنها طلب مؤكد واحد على الأقل، وإلا 0. متوسطها على "
+"مجموعة مكالمات هو نسبة التحويل بالمئة."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Period"
+msgstr "الفترة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__phone
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__phone
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Phone or name"
+msgstr "الهاتف أو الاسم"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__order_type__pickup
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Pickup"
+msgstr "استلام من الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__pos_config__call_center_channel__pickup
+msgid "Pickup only"
+msgstr "استلام فقط"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Pickup orders cannot be sent out for delivery."
+msgstr "لا يمكن إرسال طلبات الاستلام للتوصيل."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Please choose the date and time of the scheduled order."
+msgstr "اختر تاريخ ووقت الطلب المجدول."
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "إعدادات نقطة البيع"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_pos_order
+msgid "Point of Sale Order"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_pos_session
+msgid "Point of Sale Session"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__polygon
+msgid "Polygon (JSON)"
+msgstr "الحدود (JSON)"
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_prank
+msgid "Prank / test call"
+msgstr "مكالمة تجريبية"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__state__preparing
+msgid "Preparing"
+msgstr "قيد التحضير"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__product_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__product_description
+msgid "Product Description"
+msgstr "وصف المنتج"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch__product_line_ids
+msgid ""
+"Products sold by this branch with their branch price. IMPORTANT: when this "
+"list is empty the branch sells EVERY product available in the POS; the "
+"branch is only restricted once at least one line exists."
+msgstr ""
+"المنتجات التي يبيعها الفرع بأسعاره. هام: عندما تكون القائمة فارغة يبيع الفرع"
+" كل منتجات نقطة البيع؛ ولا يتقيد الفرع إلا بعد إضافة سطر واحد على الأقل."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Pushing the order to the POS failed: %s"
+msgstr "فشل إرسال الطلب إلى نقطة البيع: %s"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__qty
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__queue_reason
+msgid "Queue Reason"
+msgstr "سبب الانتظار"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__push_state__queued
+msgid "Queued"
+msgstr "في الانتظار"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Queued for POS"
+msgstr "في انتظار نقطة البيع"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "Queued: waiting for an open POS session"
+msgstr "في الانتظار: بانتظار جلسة نقطة بيع مفتوحة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "Queued: waiting for the scheduled time"
+msgstr "في الانتظار: بانتظار الموعد المحدد"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__radius_km
+msgid "Radius (km)"
+msgstr "نصف القطر (كم)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_call__webhook_key
+msgid ""
+"Rate-limit bucket of a webhook call: the agent_login of the request when "
+"present, otherwise the remote address (64 characters at most)."
+msgstr ""
+"مفتاح حد الطلبات للمكالمة: حساب الدخول المرسل إن وُجد، وإلا عنوان المصدر (64"
+" حرفاً كحد أقصى)."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__state__ready
+msgid "Ready"
+msgstr "جاهز"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__reason
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__reason_id
+msgid "Reason"
+msgstr "السبب"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Reason for overriding the routed branch (required)"
+msgstr "سبب تغيير الفرع المقترح (إلزامي)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_pos_config__is_call_center_register
+msgid "Receives Call Center Orders"
+msgstr "يستقبل طلبات مركز الاتصال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__branch_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__branch_id
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__cancelled_from__branch
+msgid "Receiving Branch"
+msgstr "الفرع المستلم"
+
+#. module: restaurant_call_center
+#: model:ir.actions.server,name:restaurant_call_center.server_action_recompute_sla
+msgid "Recompute SLA Deadlines (open complaints)"
+msgstr "إعادة حساب مواعيد اتفاقية الخدمة (الشكاوى المفتوحة)"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__name
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "Removed from the cart (not available in this branch): "
+msgstr "تمت إزالتها من السلة (غير متاحة في هذا الفرع): "
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_partner_form_call_center
+msgid "Repeat Last Order"
+msgstr "تكرار آخر طلب"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Repeat Order"
+msgstr "تكرار الطلب"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__customer_note
+#: model:ir.model.fields,help:restaurant_call_center.field_pos_order__cc_customer_note
+msgid "Requests made by the customer; printed/visible on the branch side."
+msgstr "طلبات العميل؛ تظهر لدى الفرع المستلم."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__resolution
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_form
+msgid "Resolution"
+msgstr "الحل"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_form
+msgid "Resolve"
+msgstr "حل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__state__resolved
+msgid "Resolved"
+msgstr "تم الحل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__sla_state__late
+msgid "Resolved Late"
+msgstr "حُلّت متأخرة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__date_resolved
+msgid "Resolved On"
+msgstr "تاريخ الحل"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_complaint__sla_state__met
+msgid "Resolved in Time"
+msgstr "حُلّت في الموعد"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__activity_user_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:res.groups.privilege,name:restaurant_call_center.res_groups_privilege_call_center
+msgid "Restaurant Call Center"
+msgstr "مركز اتصال المطاعم"
+
+#. module: restaurant_call_center
+#: model:ir.module.module,shortdesc:base.module_restaurant_call_center
+msgid "Restaurant Call Center Order Management"
+msgstr "إدارة طلبات مركز اتصال المطاعم"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Retry POS Push"
+msgstr "إعادة الإرسال للكاشير"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__state__ringing
+msgid "Ringing"
+msgstr "يرن"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__route_note
+msgid "Routing Result"
+msgstr "نتيجة التوجيه"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__sla_state
+msgid "SLA"
+msgstr "اتفاقية الخدمة"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_search
+msgid "SLA Breached"
+msgstr "تجاوز اتفاقية الخدمة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__sla_deadline
+msgid "SLA Deadline"
+msgstr "موعد اتفاقية الخدمة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "SLA breached"
+msgstr "تجاوز اتفاقية الخدمة"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/complaint.py:0
+msgid "SLA deadlines recomputed for %s open complaint(s)."
+msgstr "تمت إعادة حساب مواعيد اتفاقية الخدمة لـ %s شكوى مفتوحة."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch__open_to
+msgid "Same value for both = open 24h. Closing before opening = overnight."
+msgstr ""
+"نفس القيمة للاثنين = مفتوح 24 ساعة. الإغلاق قبل الافتتاح = يمتد لمنتصف "
+"الليل."
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_agent_code_wizard_form
+msgid "Save Code"
+msgstr "حفظ الكود"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Save Complaint"
+msgstr "حفظ الشكوى"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Save address and route"
+msgstr "حفظ العنوان والتوجيه"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Schedule for later"
+msgstr "جدولة لوقت لاحق"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__order_timing__scheduled_future
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Scheduled"
+msgstr "مجدول"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__order_timing__scheduled_due
+msgid "Scheduled - Due"
+msgstr "مجدول - حان موعده"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__scheduled_datetime
+msgid "Scheduled For"
+msgstr "موعد التنفيذ"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__is_scheduled
+msgid "Scheduled Order"
+msgstr "طلب مجدول"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__order_timing__scheduled_today
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Scheduled Today"
+msgstr "مجدول اليوم"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Scheduled order queued until %s."
+msgstr "الطلب المجدول في الانتظار حتى %s."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Scheduled: %(date)s"
+msgstr "مجدول: %(date)s"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Search item"
+msgstr "بحث عن صنف"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Select a branch to see its menu, prices and stock."
+msgstr "اختر الفرع لعرض القائمة والأسعار والمخزون."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "Select a customer, a branch and add items."
+msgstr "اختر العميل والفرع وأضف الأصناف."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Select a delivery address first."
+msgstr "اختر عنوان التوصيل أولاً."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Select address"
+msgstr "اختر العنوان"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Select branch"
+msgstr "اختر الفرع"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Select or create a customer first."
+msgstr "اختر عميلاً أو أنشئ عميلاً أولاً."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Select payment method"
+msgstr "اختر طريقة الدفع"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/pos_config.py:0
+msgid "Select the call center branch served by the register \"%s\"."
+msgstr "اختر فرع مركز الاتصال الذي تخدمه نقطة البيع \"%s\"."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Select the customer first."
+msgstr "اختر العميل أولاً."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Send Order to Branch"
+msgstr "إرسال الطلب للفرع"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Send again"
+msgstr "إعادة الإرسال"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__push_state__pushed
+msgid "Sent to POS"
+msgstr "أُرسل للكاشير"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__sequence
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_reason__sequence
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Session started %(date)s"
+msgstr "بدأت الجلسة %(date)s"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/agent.py:0
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_agent_form
+msgid "Set Code"
+msgstr "تعيين الكود"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_call_center_agent_code_wizard
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_agent_code_wizard_form
+msgid "Set Employee Code"
+msgstr "تعيين كود الموظف"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/branch.py:0
+msgid "Set a branch address (contact) first."
+msgstr "حدد عنوان الفرع (جهة اتصال) أولاً."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_complaint__closed_without_resolution
+msgid ""
+"Set when the complaint was closed while its resolution was empty. Such "
+"complaints are never counted as resolved in time."
+msgstr ""
+"يُفعّل عند إغلاق الشكوى والحل فارغ. لا تُحتسب هذه الشكاوى كمحلولة في الموعد."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__severity
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_search
+msgid "Severity"
+msgstr "الخطورة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent__user_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__user_id
+msgid "Shared Login"
+msgstr "الحساب المشترك"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Showing %(shown)s of %(total)s products"
+msgstr "عرض %(shown)s من %(total)s منتج"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_cancel_wizard__side
+msgid "Side"
+msgstr "الجانب"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_product__is_available
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_product_search
+msgid "Sold in Branch"
+msgstr "يُباع في الفرع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__source
+msgid "Source"
+msgstr "المصدر"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_branch_form
+msgid "Staff"
+msgstr "الموظفون"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_form
+msgid "Start"
+msgstr "بدء"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_form
+msgid "Start Preparing"
+msgstr "بدء التحضير"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Start call"
+msgstr "بدء المكالمة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__start_datetime
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__start_datetime
+msgid "Started"
+msgstr "بدأت"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__state
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__state
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__state
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__state
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_complaint_search
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_complaint__activity_state
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch__warehouse_id
+msgid "Stock quantities shown to agents are computed on this warehouse."
+msgstr "الكميات المعروضة للموظفين تُحسب على هذا المخزن."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Stock: %(free)s available / %(onHand)s on hand"
+msgstr "المخزون: %(free)s متاح / %(onHand)s بالمخزن"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Street"
+msgstr "الشارع"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_complaint__subject
+msgid "Subject"
+msgstr "الموضوع"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__subtotal
+msgid "Subtotal (before tax)"
+msgstr "الإجمالي قبل الضريبة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch_override_wizard__suggested_branch_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__suggested_branch_id
+msgid "Suggested Branch"
+msgstr "الفرع المقترح"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.actions.client,name:restaurant_call_center.action_call_center_dashboard
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_dashboard_main
+msgid "Supervisor Dashboard"
+msgstr "لوحة المشرف"
+
+#. module: restaurant_call_center
+#: model:ir.model,name:restaurant_call_center.model_ir_config_parameter
+msgid "System Parameter"
+msgstr ""
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__state__taken
+msgid "Taken"
+msgstr "تم الاستلام"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__tax_amount
+msgid "Tax"
+msgstr "الضريبة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__amount_total
+msgid ""
+"Tax included, computed like the target register does: product taxes of the "
+"register company mapped through its fiscal position."
+msgstr ""
+"شامل الضريبة، يُحسب مثل نقطة البيع المستهدفة: ضرائب المنتج لشركة نقطة البيع "
+"مع الموقف الضريبي."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__amount_tax
+msgid "Taxes"
+msgstr "الضريبة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_call__agent_id
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__agent_id
+msgid "Technical audit field: the (shared) Odoo login."
+msgstr "حقل تدقيق فني: حساب أودو (المشترك)."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch_product__is_86
+msgid "Temporarily hide this item for the branch."
+msgstr "إخفاء هذا الصنف مؤقتاً عن الفرع."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/pos_order.py:0
+msgid "The POS order %(pos)s was deleted by %(user)s. Send the order again."
+msgstr "تم حذف طلب الكاشير %(pos)s بواسطة %(user)s. أعد إرسال الطلب."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/complaint.py:0
+msgid ""
+"The SLA hours of severity \"%(severity)s\" must be positive (found "
+"%(value)s)."
+msgstr ""
+"ساعات اتفاقية الخدمة للخطورة \"%(severity)s\" يجب أن تكون موجبة (القيمة "
+"%(value)s)."
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "The cart is empty."
+msgstr "السلة فارغة."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/agent.py:0
+msgid "The code must be 4 to 8 digits."
+msgstr "يجب أن يتكون الكود من 4 إلى 8 أرقام."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "The customer name is required."
+msgstr "اسم العميل مطلوب."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_call__cc_agent_id
+msgid "The employee who handled the call, taken from the console session."
+msgstr "الموظف الذي تعامل مع المكالمة، من جلسة وحدة التحكم."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__cc_agent_id
+msgid "The employee who took the order, taken from the console session."
+msgstr "الموظف الذي أخذ الطلب، من جلسة وحدة التحكم."
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_pos_order_form_call_center
+msgid ""
+"The expected payment method is informational: no payment is created, the "
+"payment is taken at the register."
+msgstr ""
+"طريقة الدفع المتوقعة للعلم فقط: لا يتم إنشاء دفعة، ويتم التحصيل في الكاشير."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/migrations/20.0.1.2.0/post-migration.py:0
+msgid ""
+"The internal note was recovered from the POS order field, which the POS "
+"cannot display (it is not valid JSON)."
+msgstr ""
+"تم استرجاع الملاحظة الداخلية من حقل طلب الكاشير الذي لا تستطيع نقطة البيع "
+"عرضه (ليس JSON صالحاً)."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "The order status can only be changed with the status buttons."
+msgstr "لا يمكن تغيير حالة الطلب إلا عبر أزرار الحالة."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/wizards/branch_override_wizard.py:0
+msgid "The order was already sent to a POS. Cancel it and create a new one."
+msgstr "تم إرسال الطلب إلى نقطة البيع بالفعل. قم بإلغائه وإنشاء طلب جديد."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid ""
+"The order was created in the POS but the kitchen display could not be "
+"updated: %s"
+msgstr "تم إنشاء الطلب في نقطة البيع لكن تعذر تحديث شاشة المطبخ: %s"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid ""
+"The order was created in the POS but the register could not be refreshed "
+"automatically: %s"
+msgstr "تم إنشاء الطلب في نقطة البيع لكن تعذر تحديث الكاشير تلقائياً: %s"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/wizards/branch_override_wizard.py:0
+msgid "The override reason is mandatory."
+msgstr "سبب التغيير إلزامي."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid ""
+"The payment method \"%(method)s\" is not accepted by the registers of "
+"%(branch)s for %(type)s orders."
+msgstr ""
+"طريقة الدفع \"%(method)s\" غير مقبولة في نقاط بيع %(branch)s لطلبات "
+"%(type)s."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/branch.py:0
+msgid "The polygon must be a JSON list of at least 3 [lat, lng] pairs."
+msgstr ""
+"الحدود يجب أن تكون قائمة JSON من 3 أزواج [خط العرض، خط الطول] على الأقل."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "The quantity must be positive."
+msgstr "الكمية يجب أن تكون موجبة."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "The scheduled time must be in the future."
+msgstr "يجب أن يكون الموعد المجدول في المستقبل."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_agent__user_id
+msgid "The shared Odoo account this employee signs in with."
+msgstr "حساب أودو المشترك الذي يدخل به هذا الموظف."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "The street of the address is required."
+msgstr "الشارع مطلوب في العنوان."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/call_log.py:0
+msgid "The supervisor dashboard is reserved for Call Center managers."
+msgstr "لوحة المشرف مخصصة لمديري مركز الاتصال."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/wizards/agent_code_wizard.py:0
+msgid "The two codes do not match."
+msgstr "الكودان غير متطابقين."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+#: code:addons/restaurant_call_center/models/res_partner.py:0
+msgid "This customer has no previous orders."
+msgstr "لا توجد طلبات سابقة لهذا العميل."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "This order can no longer be cancelled."
+msgstr "لا يمكن إلغاء هذا الطلب بعد الآن."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "This order cannot be sent to the POS."
+msgstr "لا يمكن إرسال هذا الطلب إلى الكاشير."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/branch.py:0
+msgid "This product is already on the branch menu."
+msgstr "هذا المنتج موجود بالفعل في قائمة الفرع."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__tz
+msgid "Timezone"
+msgstr "المنطقة الزمنية"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__order_timing
+msgid "Timing"
+msgstr "التوقيت"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Today"
+msgstr "اليوم"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_agent_session__token
+msgid "Token"
+msgstr "الرمز"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_order_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__amount_total
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__total
+msgid "Total (incl. tax)"
+msgstr "الإجمالي شاملًا الضريبة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_complaint__activity_exception_decoration
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/call_log.py:0
+msgid "Unassigned"
+msgstr "غير معيّن"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order_line__price_unit
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: restaurant_call_center
+#: model_terms:ir.ui.view,arch_db:restaurant_call_center.view_call_center_agent_form
+msgid "Unlock"
+msgstr "فك الإيقاف"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/labels.js:0
+msgid "Untaxed"
+msgstr "قبل الضريبة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__amount_untaxed
+msgid "Untaxed Amount"
+msgstr "المبلغ قبل الضريبة"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "Use the cancellation wizard to cancel an order."
+msgstr "استخدم معالج الإلغاء لإلغاء الطلب."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_branch__delivery_radius_km
+msgid "Used when the branch has no delivery zone defined."
+msgstr "يُستخدم عندما لا يكون للفرع منطقة توصيل محددة."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,help:restaurant_call_center.field_call_center_order__internal_note
+#: model:ir.model.fields,help:restaurant_call_center.field_pos_order__cc_internal_note
+msgid "Visible to the receiving branch only."
+msgstr "تظهر للفرع المستلم فقط."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__queue_reason__no_session
+msgid "Waiting for an open POS session"
+msgstr "بانتظار جلسة نقطة بيع مفتوحة"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_order__queue_reason__scheduled
+msgid "Waiting for the scheduled time"
+msgstr "بانتظار الموعد المحدد"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_branch__warehouse_id
+msgid "Warehouse"
+msgstr "المخزن"
+
+#. module: restaurant_call_center
+#: model:ir.ui.menu,name:restaurant_call_center.menu_call_center_config_params
+msgid "Webhook & Parameters"
+msgstr "الويب هوك والمعاملات"
+
+#. module: restaurant_call_center
+#: model:ir.actions.act_window,name:restaurant_call_center.action_call_center_params
+msgid "Webhook & Settings Parameters"
+msgstr "الويب هوك ومعاملات الإعدادات"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__webhook_key
+msgid "Webhook Rate Key"
+msgstr "مفتاح حد الويب هوك"
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_call__agent_session_id
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_order__agent_session_id
+msgid "Working Session"
+msgstr "جلسة العمل"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/complaint.py:0
+msgid "Write the resolution before resolving the complaint."
+msgstr "اكتب الحل قبل إنهاء الشكوى."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields.selection,name:restaurant_call_center.selection__call_center_call__outcome__wrong
+msgid "Wrong Number"
+msgstr "رقم خاطئ"
+
+#. module: restaurant_call_center
+#: model:call.center.cancel.reason,name:restaurant_call_center.cancel_reason_wrong_address
+msgid "Wrong or unreachable address"
+msgstr "عنوان خاطئ أو لا يمكن الوصول إليه"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "You are not allowed to take orders for %s."
+msgstr "غير مسموح لك بأخذ طلبات %s."
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/agent.py:0
+msgid ""
+"Your console session is not open or has expired. Enter your code again."
+msgstr "جلسة وحدة التحكم غير مفتوحة أو انتهت. أدخل الكود مرة أخرى."
+
+#. module: restaurant_call_center
+#: model:ir.model.fields,field_description:restaurant_call_center.field_call_center_zone__name
+msgid "Zone"
+msgstr "المنطقة"
+
+#. module: restaurant_call_center
+#. odoo-javascript
+#: code:addons/restaurant_call_center/static/src/js/agent_console.js:0
+msgid "address could not be geocoded"
+msgstr "تعذر تحديد إحداثيات العنوان"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "the branch"
+msgstr "الفرع"
+
+#. module: restaurant_call_center
+#. odoo-python
+#: code:addons/restaurant_call_center/models/order.py:0
+msgid "this branch"
+msgstr "هذا الفرع"
+
+#. module: restaurant_call_center
+msgid "%(count)s complaints"
+msgstr "%(count)s شكوى"
+
+#. module: restaurant_call_center
+msgid "Delivery fee"
+msgstr "رسوم التوصيل"
+
+#. module: restaurant_call_center
+msgid "Select complaint type"
+msgstr "اختر نوع الشكوى"
+
+#. module: restaurant_call_center
+msgid "Print Receipt"
+msgstr "طباعة الإيصال"
+
+#. module: restaurant_call_center
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: restaurant_call_center
+msgid "Late Delivery"
+msgstr "التوصيل متأخر"
+
+#. module: restaurant_call_center
+msgid "Wrong Order"
+msgstr "طلب خاطئ"
+
+#. module: restaurant_call_center
+msgid "Missing Item"
+msgstr "عنصر ناقص"
+
+#. module: restaurant_call_center
+msgid "Cold or Bad Food"
+msgstr "طعام بارد أو سيئ"
+
+#. module: restaurant_call_center
+msgid "Rude Staff"
+msgstr "سلوك الموظف غير لائق"
+
+#. module: restaurant_call_center
+msgid "Billing or Price"
+msgstr "الفاتورة أو السعر"
+
+#. module: restaurant_call_center
+msgid "Address or Zone"
+msgstr "العنوان أو المنطقة"
+
+#. module: restaurant_call_center
+msgid "Repeated Complaint"
+msgstr "شكوى متكررة"
+
+#. module: restaurant_call_center
+msgid "Other"
+msgstr "أخرى"

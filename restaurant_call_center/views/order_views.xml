@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_call_center_order_form" model="ir.ui.view">
+        <field name="name">call.center.order.form</field>
+        <field name="model">call.center.order</field>
+        <field name="arch" type="xml">
+            <form string="Call Center Order">
+                <header>
+                    <button name="action_take_payment" string="Take payment" type="object"
+                            class="btn-primary"
+                            invisible="push_state != 'pushed' or pos_order_id == False or pos_order_id.state != 'draft'"/>
+                    <button name="%(action_report_call_center_receipt)d" string="Print Receipt" type="action"
+                            invisible="state == 'draft'"/>
+                    <button name="action_confirm" string="Confirm &amp; Send to Branch" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start_preparing" string="Start Preparing" type="object"
+                            class="btn-primary" invisible="state != 'taken'"/>
+                    <button name="action_mark_ready" string="Mark Ready" type="object"
+                            class="btn-primary" invisible="state != 'preparing'"/>
+                    <button name="action_out_for_delivery" string="Out for Delivery" type="object"
+                            class="btn-primary" invisible="state != 'ready' or order_type != 'delivery'"/>
+                    <button name="action_delivered" string="Mark Delivered" type="object"
+                            class="btn-primary" invisible="state not in ('ready', 'out_for_delivery')"/>
+                    <button name="action_retry_push" string="Retry POS Push" type="object"
+                            invisible="state != 'taken' or push_state not in ('failed', 'queued')"/>
+                    <button name="action_route" string="Auto-route Branch" type="object"
+                            invisible="state != 'draft' or order_type != 'delivery'"/>
+                    <button name="action_override_branch" string="Override Branch" type="object"
+                            invisible="state not in ('draft', 'taken') or push_state == 'pushed'"/>
+                    <button name="action_reorder" string="Repeat Order" type="object" invisible="state == 'draft'"/>
+                    <button name="action_log_complaint" string="Log Complaint" type="object" invisible="state == 'draft'"/>
+                    <button name="action_cancel" string="Cancel Order" type="object" class="btn-danger"
+                            groups="restaurant_call_center.group_call_center_manager,restaurant_call_center.group_call_center_branch_manager"
+                            invisible="state in ('draft', 'delivered', 'cancelled')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,taken,preparing,ready,out_for_delivery,delivered"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="state != 'cancelled'"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_pos_order" type="object" class="oe_stat_button" icon="fa-shopping-cart"
+                                invisible="not pos_order_id">
+                            <field name="pos_order_id" widget="statinfo" string="POS Order"/>
+                        </button>
+                        <button name="action_view_complaints" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="complaint_count" widget="statinfo" string="Complaints"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                        <div>
+                            <field name="order_timing" widget="badge"
+                                   decoration-success="order_timing == 'immediate'"
+                                   decoration-info="order_timing in ('scheduled_future', 'scheduled_today')"
+                                   decoration-warning="order_timing == 'scheduled_due'"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Customer">
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="order_type" readonly="state != 'draft'"/>
+                            <field name="delivery_partner_id" invisible="order_type != 'delivery'"
+                                   readonly="state != 'draft'"/>
+                            <field name="delivery_address" invisible="order_type != 'delivery'"/>
+                            <field name="cc_agent_id"/>
+                            <field name="agent_id"/>
+                            <field name="agent_session_id" groups="restaurant_call_center.group_call_center_manager"/>
+                            <field name="call_id"/>
+                        </group>
+                        <group string="Branch &amp; Payment">
+                            <field name="suggested_branch_id" readonly="1"/>
+                            <field name="branch_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="branch_override" invisible="1"/>
+                            <field name="override_reason" required="branch_override"
+                                   invisible="not branch_override"/>
+                            <field name="route_note"/>
+                            <field name="available_payment_method_ids" invisible="1"/>
+                            <field name="expected_payment_method_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="is_scheduled" readonly="state != 'draft'"/>
+                            <field name="scheduled_datetime" invisible="not is_scheduled"
+                                   required="is_scheduled" readonly="state not in ('draft', 'taken')"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <group>
+                            <field name="internal_note" placeholder="Internal note for the receiving branch..."/>
+                        </group>
+                        <group>
+                            <field name="customer_note" placeholder="Customer request..."/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Items" name="items">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="description" optional="show"/>
+                                    <field name="qty"/>
+                                    <field name="price_unit"/>
+                                    <field name="subtotal" optional="show"/>
+                                    <field name="tax_amount" optional="show"/>
+                                    <field name="total"/>
+                                    <field name="note"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="amount_untaxed" widget="monetary"/>
+                                <field name="amount_tax" widget="monetary"/>
+                                <field name="amount_total" widget="monetary" class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                        <page string="Courier" name="courier">
+                            <group>
+                                <field name="courier_name" readonly="state in ('delivered', 'cancelled')"/>
+                                <field name="courier_phone" widget="phone" readonly="state in ('delivered', 'cancelled')"/>
+                            </group>
+                        </page>
+                        <page string="POS" name="pos">
+                            <group>
+                                <group>
+                                    <field name="push_state"/>
+                                    <field name="queue_reason" invisible="push_state != 'queued'"/>
+                                    <field name="pos_config_id"/>
+                                    <field name="pos_session_id"/>
+                                    <field name="pos_order_id"/>
+                                </group>
+                                <group>
+                                    <field name="push_error"/>
+                                    <field name="latitude"/>
+                                    <field name="longitude"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Cancellation" name="cancel" invisible="state != 'cancelled'">
+                            <group>
+                                <field name="cancel_reason_id"/>
+                                <field name="cancel_note"/>
+                                <field name="cancelled_by_id"/>
+                                <field name="cancelled_date"/>
+                                <field name="cancelled_from"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_call_center_order_list" model="ir.ui.view">
+        <field name="name">call.center.order.list</field>
+        <field name="model">call.center.order</field>
+        <field name="arch" type="xml">
+            <list string="Call Center Orders" decoration-danger="state == 'cancelled'"
+                  decoration-success="state == 'delivered'" decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="date_order"/>
+                <field name="partner_id"/>
+                <field name="branch_id"/>
+                <field name="order_type" widget="badge"/>
+                <field name="order_timing" widget="badge"
+                       decoration-success="order_timing == 'immediate'"
+                       decoration-info="order_timing in ('scheduled_future', 'scheduled_today')"
+                       decoration-warning="order_timing == 'scheduled_due'"/>
+                <field name="scheduled_datetime" optional="show"/>
+                <field name="expected_payment_method_id" optional="show"/>
+                <field name="courier_name" optional="show"/>
+                <field name="push_state" widget="badge" optional="show"/>
+                <field name="cc_agent_id" optional="show"/>
+                <field name="agent_id" optional="hide"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('taken', 'preparing')"
+                       decoration-warning="state in ('ready', 'out_for_delivery')"
+                       decoration-success="state == 'delivered'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_call_center_order_kanban" model="ir.ui.view">
+        <field name="name">call.center.order.kanban</field>
+        <field name="model">call.center.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="false" quick_create="false">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="amount_total" widget="monetary"/>
+                        </div>
+                        <field name="partner_id"/>
+                        <field name="branch_id" class="text-muted"/>
+                        <div class="d-flex gap-1 mt-1">
+                            <field name="order_type" widget="badge"/>
+                            <field name="order_timing" widget="badge"/>
+                        </div>
+                        <field name="scheduled_datetime" invisible="not is_scheduled"/>
+                        <field name="is_scheduled" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_call_center_order_search" model="ir.ui.view">
+        <field name="name">call.center.order.search</field>
+        <field name="model">call.center.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <field name="branch_id"/>
+                <field name="agent_id"/>
+                <field name="cc_agent_id"/>
+                <field name="courier_name"/>
+                <filter string="Active" name="active_orders" domain="[('state', 'in', ('taken', 'preparing', 'ready', 'out_for_delivery'))]"/>
+                <filter string="Delivered" name="delivered" domain="[('state', '=', 'delivered')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Immediate" name="immediate" domain="[('is_scheduled', '=', False)]"/>
+                <filter string="Scheduled" name="scheduled" domain="[('is_scheduled', '=', True)]"/>
+                <filter string="Scheduled Today" name="scheduled_today"
+                        domain="[('is_scheduled', '=', True), ('scheduled_datetime', '&gt;=', context_today().strftime('%Y-%m-%d')), ('scheduled_datetime', '&lt;', (context_today() + datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Queued for POS" name="queued" domain="[('push_state', '=', 'queued')]"/>
+                <filter string="POS Failed" name="failed" domain="[('push_state', '=', 'failed')]"/>
+                <filter string="Delivery" name="delivery" domain="[('order_type', '=', 'delivery')]"/>
+                <filter string="Pickup" name="pickup" domain="[('order_type', '=', 'pickup')]"/>
+                <group>
+                    <filter string="Branch" name="group_branch" context="{'group_by': 'branch_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Employee" name="group_employee" context="{'group_by': 'cc_agent_id'}"/>
+                    <filter string="Agent Login" name="group_agent" context="{'group_by': 'agent_id'}"/>
+                    <filter string="Order Type" name="group_type" context="{'group_by': 'order_type'}"/>
+                    <filter string="Payment Method" name="group_payment" context="{'group_by': 'expected_payment_method_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date_order:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_call_center_order_pivot" model="ir.ui.view">
+        <field name="name">call.center.order.pivot</field>
+        <field name="model">call.center.order</field>
+        <field name="arch" type="xml">
+            <pivot string="Orders Analysis">
+                <field name="branch_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_call_center_order_graph" model="ir.ui.view">
+        <field name="name">call.center.order.graph</field>
+        <field name="model">call.center.order</field>
+        <field name="arch" type="xml">
+            <graph string="Orders per Branch" type="bar">
+                <field name="branch_id"/>
+                <field name="amount_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_call_center_order" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">call.center.order</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_call_center_order_search"/>
+        <field name="context">{'search_default_active_orders': 1}</field>
+    </record>
+
+    <record id="action_call_center_branch_orders" model="ir.actions.act_window">
+        <field name="name">Branch Orders (Receiving)</field>
+        <field name="res_model">call.center.order</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_call_center_order_search"/>
+        <field name="domain">[('state', '!=', 'draft')]</field>
+        <field name="context">{'search_default_active_orders': 1}</field>
+    </record>
+
+    <record id="action_call_center_orders_analysis" model="ir.actions.act_window">
+        <field name="name">Orders per Branch</field>
+        <field name="res_model">call.center.order</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('state', '!=', 'draft')]</field>
+    </record>
+</odoo>

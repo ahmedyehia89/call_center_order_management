@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="restaurant_call_center.Console">
+    <div t-if="this.state.locked" class="o_cc_lock o_action d-flex justify-content-center align-items-center">
+        <div class="card p-4" style="min-width: 340px;">
+            <h4 class="mb-3"><i class="fa fa-lock"/> <t t-esc="this.labels.employeeSignIn"/></h4>
+            <div t-if="!this.state.lockAgents.length" class="alert alert-warning">
+                <t t-esc="this.labels.noEmployeeWithACodeIs"/>
+            </div>
+            <select class="form-select mb-2" t-on-change="(ev) =&gt; this.onLockAgentChange(ev)">
+                <option t-foreach="this.state.lockAgents" t-as="a" t-key="a.id" t-att-value="a.id" t-att-selected="a.id === this.state.lockAgentId" t-esc="a.name"/>
+            </select>
+            <input type="password" inputmode="numeric" class="form-control mb-2" t-att-value="this.state.lockCode" t-on-input="(ev) =&gt; this.state.lockCode = ev.target.value" t-on-keydown="(ev) =&gt; this.onLockKey(ev)" t-att-placeholder="this.labels.code"/>
+            <div t-if="this.state.lockError" class="text-danger small mb-2" t-esc="this.state.lockError"/>
+            <button class="btn btn-primary" t-on-click="() =&gt; this.unlock()"><t t-esc="this.labels.openSession"/></button>
+        </div>
+    </div>
+    <div t-else="" class="o_cc_console o_action p-3 overflow-auto">
+        <div class="d-flex align-items-center gap-3 mb-3 border-bottom pb-2">
+            <i class="fa fa-user-circle fa-lg"/>
+            <div class="me-auto">
+                <strong t-esc="this.state.agent.name"/>
+                <span class="text-muted small"> - <t t-esc="this.labels.sessionStarted(this.fmtDate(this.state.agent.start))"/></span>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm" t-on-click="() =&gt; this.endSession()">
+                <i class="fa fa-sign-out"/> <t t-esc="this.labels.endSession"/>
+            </button>
+        </div>
+        <div t-if="this.state.incoming" class="o_cc_incoming alert alert-warning d-flex align-items-center gap-3">
+            <i class="fa fa-phone fa-lg"/>
+            <div class="flex-grow-1">
+                <strong><t t-esc="this.labels.incomingCall"/></strong>:
+                <span t-esc="this.state.incoming.phone"/>
+                <span t-if="this.state.incoming.caller_name"> - <t t-esc="this.labels.callerSummary(this.state.incoming.caller_name, this.state.incoming.order_count)"/></span>
+            </div>
+            <button class="btn btn-primary" t-on-click="() =&gt; this.answerIncoming()"><t t-esc="this.labels.answer"/></button>
+            <button class="btn btn-secondary" t-on-click="() =&gt; this.dismissIncoming()"><t t-esc="this.labels.dismiss"/></button>
+        </div>
+
+        <div class="row g-3">
+            <!-- Customer column -->
+            <div class="col-12 col-lg-3">
+                <div class="card mb-3">
+                    <div class="card-header fw-bold"><t t-esc="this.labels.callerLookup"/></div>
+                    <div class="card-body">
+                        <div class="input-group mb-2">
+                            <input type="text" class="form-control" t-att-value="this.state.term" t-on-input="(ev) =&gt; this.state.term = ev.target.value" t-on-keydown="(ev) =&gt; this.onSearchKey(ev)" t-att-placeholder="this.labels.phoneOrName"/>
+                            <button class="btn btn-primary" t-on-click="() =&gt; this.search()"><i class="fa fa-search"/></button>
+                        </div>
+                        <div t-foreach="this.state.results" t-as="r" t-key="r.id" class="border rounded p-2 mb-1 o_cc_menu_card" t-on-click="() =&gt; this.selectCustomer(r)">
+                            <strong t-esc="r.name"/> <span class="text-muted" t-esc="r.phone"/>
+                            <div class="small text-muted"><t t-esc="this.labels.ordersCount(r.order_count)"/></div>
+                        </div>
+                        <div t-if="this.state.searched and !this.state.results.length" class="text-muted small">
+                            <t t-esc="this.labels.noCustomerFound"/>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm mt-1" t-on-click="() =&gt; this.state.showNew = !this.state.showNew">
+                            <i class="fa fa-user-plus"/> <t t-esc="this.labels.newCustomer"/>
+                        </button>
+                        <div t-if="this.state.showNew" class="mt-2">
+                            <input class="form-control mb-1" t-att-value="this.state.newCustomer.name" t-on-input="(ev) =&gt; this.state.newCustomer.name = ev.target.value" t-att-placeholder="this.labels.name"/>
+                            <input class="form-control mb-1" t-att-value="this.state.newCustomer.phone" t-on-input="(ev) =&gt; this.state.newCustomer.phone = ev.target.value" t-att-placeholder="this.labels.phone"/>
+                            <input class="form-control mb-1" t-att-value="this.state.newCustomer.alt_phone" t-on-input="(ev) =&gt; this.state.newCustomer.alt_phone = ev.target.value" t-att-placeholder="this.labels.alternativePhone"/>
+                            <input class="form-control mb-1" t-att-value="this.state.newCustomer.street" t-on-input="(ev) =&gt; this.state.newCustomer.street = ev.target.value" t-att-placeholder="this.labels.street"/>
+                            <input class="form-control mb-1" t-att-value="this.state.newCustomer.city" t-on-input="(ev) =&gt; this.state.newCustomer.city = ev.target.value" t-att-placeholder="this.labels.city"/>
+                            <button class="btn btn-success w-100" t-on-click="() =&gt; this.createCustomer()"><t t-esc="this.labels.createCustomer"/></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div t-if="this.state.customer" class="card mb-3">
+                    <div class="card-header d-flex justify-content-between">
+                        <strong t-esc="this.state.customer.name"/>
+                        <button class="btn btn-sm btn-outline-danger" t-on-click="() =&gt; this.endCall()">
+                            <t t-if="this.state.callId"><t t-esc="this.labels.endCall"/></t><t t-else=""><t t-esc="this.labels.closeCustomer"/></t>
+                        </button>
+                    </div>
+                    <div class="card-body o_cc_panel">
+                        <div><i class="fa fa-phone"/> <t t-esc="this.state.customer.phone"/>
+                            <span t-if="this.state.customer.alt_phone"> / <t t-esc="this.state.customer.alt_phone"/></span></div>
+                        <div class="small text-muted mt-1">
+                            <t t-esc="this.labels.ordersCount(this.state.customer.order_count)"/> -
+                            <t t-esc="this.labels.complaintsCount(this.state.customer.complaint_count)"/>
+                        </div>
+                        <label class="small text-muted mt-2"><t t-esc="this.labels.customerNotes"/></label>
+                        <textarea class="form-control mb-2" rows="2" t-att-value="this.state.customer.note" t-on-change="(ev) =&gt; this.saveNote(ev)"/>
+                        <button t-if="!this.state.callId" class="btn btn-outline-success btn-sm w-100 mb-2" t-on-click="() =&gt; this.startCall()">
+                            <i class="fa fa-phone"/> <t t-esc="this.labels.startCall"/>
+                        </button>
+                        <button class="btn btn-primary btn-sm w-100 mb-2" t-att-disabled="!this.state.customer.order_count" t-on-click="() =&gt; this.repeatLast()">
+                            <i class="fa fa-repeat"/> <t t-esc="this.labels.repeatLastOrder"/>
+                        </button>
+                        <div class="fw-bold small"><t t-esc="this.labels.lastOrders"/></div>
+                        <div t-foreach="this.state.customer.last_orders" t-as="o" t-key="o.id" class="border-bottom py-1 small">
+                            <strong t-esc="o.name"/> - <t t-esc="this.fmtDate(o.date)"/> - <t t-esc="o.state"/> - <t t-esc="this.money(o.total)"/>
+                            <div class="text-muted" t-esc="o.lines"/>
+                        </div>
+                        <div class="fw-bold small mt-2"><t t-esc="this.labels.complaints"/></div>
+                        <div t-if="!this.state.customer.complaints.length" class="small text-muted"><t t-esc="this.labels.none"/></div>
+                        <div t-foreach="this.state.customer.complaints" t-as="c" t-key="c.id" class="border-bottom py-1 small">
+                            <strong t-esc="c.name"/> - <t t-esc="c.subject"/> (<t t-esc="c.state"/>)
+                        </div>
+                        <button class="btn btn-outline-warning btn-sm mt-2" t-on-click="() =&gt; this.state.showComplaint = !this.state.showComplaint">
+                            <i class="fa fa-exclamation-triangle"/> <t t-esc="this.labels.logComplaint"/>
+                        </button>
+                        <div t-if="this.state.showComplaint" class="mt-2">
+                            <input class="form-control mb-1" t-att-value="this.state.complaint.subject" t-on-input="(ev) =&gt; this.state.complaint.subject = ev.target.value" t-att-placeholder="this.labels.subject"/>
+                            <select class="form-select mb-1" t-on-change="(ev) =&gt; this.onComplaintTypeChange(ev)">
+                                <option value="0"><t t-esc="this.labels.selectComplaintType"/></option>
+                                <option t-foreach="this.state.complaintTypes" t-as="t" t-key="t.id" t-att-value="t.id"
+                                        t-att-selected="t.id === this.state.complaint.type_id" t-esc="t.name"/>
+                            </select>
+                            <select class="form-select mb-1" t-on-change="(ev) =&gt; this.state.complaint.severity = ev.target.value">
+                                <option value="low" t-att-selected="this.state.complaint.severity === 'low'"><t t-esc="this.labels.low"/></option>
+                                <option value="medium" t-att-selected="this.state.complaint.severity === 'medium'"><t t-esc="this.labels.medium"/></option>
+                                <option value="high" t-att-selected="this.state.complaint.severity === 'high'"><t t-esc="this.labels.high"/></option>
+                                <option value="critical" t-att-selected="this.state.complaint.severity === 'critical'"><t t-esc="this.labels.critical"/></option>
+                            </select>
+                            <select class="form-select mb-1" t-on-change="(ev) =&gt; this.onComplaintOrderChange(ev)">
+                                <option value="0"><t t-esc="this.labels.noOrder"/></option>
+                                <option t-foreach="this.state.customer.last_orders" t-as="o" t-key="o.id" t-att-value="o.id" t-esc="o.name"/>
+                            </select>
+                            <textarea class="form-control mb-1" rows="2" t-att-value="this.state.complaint.description" t-on-input="(ev) =&gt; this.state.complaint.description = ev.target.value" t-att-placeholder="this.labels.description"/>
+                            <button class="btn btn-warning w-100" t-on-click="() =&gt; this.submitComplaint()"><t t-esc="this.labels.saveComplaint"/></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu column -->
+            <div class="col-12 col-lg-5">
+                <div class="card mb-3">
+                    <div class="card-header fw-bold"><t t-esc="this.labels.orderDetails"/></div>
+                    <div class="card-body">
+                        <div class="btn-group mb-2">
+                            <button t-attf-class="btn btn-sm #{this.state.orderType === 'delivery' ? 'btn-primary' : 'btn-outline-primary'}" t-on-click="() =&gt; this.setOrderType('delivery')"><t t-esc="this.labels.delivery"/></button>
+                            <button t-attf-class="btn btn-sm #{this.state.orderType === 'pickup' ? 'btn-primary' : 'btn-outline-primary'}" t-on-click="() =&gt; this.setOrderType('pickup')"><t t-esc="this.labels.pickup"/></button>
+                        </div>
+                        <div t-if="this.state.customer and this.state.orderType === 'delivery'" class="mb-2">
+                            <div class="d-flex gap-2">
+                                <select class="form-select" t-on-change="(ev) =&gt; this.onAddressChange(ev)">
+                                    <option value="0"><t t-esc="this.labels.selectAddress"/></option>
+                                    <option t-foreach="this.state.customer.addresses" t-as="a" t-key="a.id" t-att-value="a.id" t-att-selected="a.id === this.state.addressId"><t t-esc="a.label"/>: <t t-esc="a.text"/></option>
+                                </select>
+                                <button class="btn btn-outline-secondary" t-on-click="() =&gt; this.state.showNewAddress = !this.state.showNewAddress">
+                                    <i class="fa fa-plus"/>
+                                </button>
+                            </div>
+                            <div t-if="this.state.showNewAddress" class="mt-2">
+                                <input class="form-control mb-1" t-att-value="this.state.newAddress.name" t-on-input="(ev) =&gt; this.state.newAddress.name = ev.target.value" t-att-placeholder="this.labels.labelHomeWork"/>
+                                <input class="form-control mb-1" t-att-value="this.state.newAddress.street" t-on-input="(ev) =&gt; this.state.newAddress.street = ev.target.value" t-att-placeholder="this.labels.street"/>
+                                <input class="form-control mb-1" t-att-value="this.state.newAddress.city" t-on-input="(ev) =&gt; this.state.newAddress.city = ev.target.value" t-att-placeholder="this.labels.city"/>
+                                <button class="btn btn-success btn-sm" t-on-click="() =&gt; this.saveAddress()"><t t-esc="this.labels.saveAddressAndRoute"/></button>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 align-items-center">
+                            <label class="fw-bold"><t t-esc="this.labels.branch"/></label>
+                            <select class="form-select" t-on-change="(ev) =&gt; this.onBranchChange(ev)">
+                                <option value="0"><t t-esc="this.labels.selectBranch"/></option>
+                                <option t-foreach="this.state.branches" t-as="b" t-key="b.id" t-att-value="b.id" t-att-selected="b.id === this.state.branchId">
+                                    <t t-esc="this.labels.branchOption(b)"/>
+                                </option>
+                            </select>
+                        </div>
+                        <div t-if="this.state.routeNote" class="small text-muted mt-1">
+                            <i class="fa fa-map-marker"/> <t t-esc="this.state.routeNote"/>
+                        </div>
+                        <div t-if="this.needsOverride" class="mt-2">
+                            <input class="form-control border-warning" t-att-value="this.state.overrideReason" t-on-input="(ev) =&gt; this.state.overrideReason = ev.target.value" t-att-placeholder="this.labels.reasonForOverridingTheRoutedBranch"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header d-flex gap-2">
+                        <strong class="me-auto"><t t-esc="this.labels.menu"/> <span t-if="this.currentBranch" class="text-muted" t-esc="'- ' + this.currentBranch.name"/></strong>
+                        <select class="form-select form-select-sm w-auto" t-on-change="(ev) =&gt; this.onCategory(ev)">
+                            <option value="0"><t t-esc="this.labels.allCategories"/></option>
+                            <option t-foreach="this.state.categories" t-as="c" t-key="c.id" t-att-value="c.id" t-esc="c.name"/>
+                        </select>
+                        <input class="form-control form-control-sm w-auto" t-att-value="this.state.menuSearch" t-on-input="(ev) =&gt; this.onMenuSearch(ev)" t-att-placeholder="this.labels.searchItem"/>
+                    </div>
+                    <div class="card-body o_cc_panel">
+                        <div t-if="!this.state.branchId" class="text-muted"><t t-esc="this.labels.selectABranchToSeeIts"/></div>
+                        <div class="small text-muted mb-2" t-if="this.state.menuTotal">
+                            <t t-esc="this.labels.showing(this.state.menu.length, this.state.menuTotal)"/>
+                        </div>
+                        <div class="row g-2">
+                            <div t-foreach="this.state.menu" t-as="p" t-key="p.id" class="col-12 col-md-6">
+                                <div t-attf-class="border rounded p-2 h-100 o_cc_menu_card #{p.in_stock ? '' : 'o_cc_out'}" t-on-click="() =&gt; this.addToCart(p)">
+                                    <div class="d-flex justify-content-between">
+                                        <strong t-esc="p.name"/>
+                                        <span class="text-primary" t-esc="this.money(p.price)"/>
+                                    </div>
+                                    <div class="small text-muted" t-if="p.description" t-esc="p.description"/>
+                                    <div class="small mt-1" t-if="p.tracked">
+                                        <span t-attf-class="badge #{p.in_stock ? 'text-bg-success' : 'text-bg-danger'}">
+                                            <t t-esc="this.labels.stock(p.free_qty, p.qty_available)"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button t-if="this.menuHasMore" class="btn btn-outline-primary w-100 mt-2" t-on-click="() =&gt; this.loadMoreMenu()">
+                            <t t-esc="this.labels.loadMoreProducts"/>
+                        </button>
+                        <div t-if="this.state.comboPicker" class="card mt-2">
+                            <div class="card-header fw-bold" t-esc="this.state.comboPicker.product.name"/>
+                            <div class="card-body">
+                                <div t-foreach="this.state.comboPicker.choices" t-as="choice" t-key="choice.combo_id" class="mb-2">
+                                    <strong t-esc="choice.name"/>
+                                    <div t-foreach="choice.items" t-as="item" t-key="item.combo_item_id" class="d-flex align-items-center gap-2 py-1">
+                                        <span class="flex-grow-1" t-esc="item.name"/>
+                                        <span t-if="item.extra_price" class="small text-muted" t-esc="this.money(item.extra_price)"/>
+                                        <button class="btn btn-sm btn-outline-secondary"
+                                                t-on-click="() =&gt; this.comboItemQty(this.state.comboPicker.selections[choice_index], item, -1)">-</button>
+                                        <span t-esc="this.state.comboPicker.selections[choice_index].items[item_index].qty"/>
+                                        <button class="btn btn-sm btn-outline-secondary"
+                                                t-att-disabled="!item.available"
+                                                t-on-click="() =&gt; this.comboItemQty(this.state.comboPicker.selections[choice_index], item, 1)">+</button>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary w-100" t-on-click="() =&gt; this.confirmCombo()">
+                                    <t t-esc="this.labels.confirm"/>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart column -->
+            <div class="col-12 col-lg-4">
+                <div class="card mb-3">
+                    <div class="card-header fw-bold"><t t-esc="this.labels.cart"/></div>
+                    <div class="card-body">
+                        <div t-if="!this.state.cart.length" class="text-muted"><t t-esc="this.labels.theCartIsEmpty"/></div>
+                        <div t-foreach="this.state.cart" t-as="l" t-key="l_index" class="border-bottom py-2">
+                            <div class="d-flex justify-content-between">
+                                <strong t-esc="l.name"/>
+                                <span t-esc="this.money(l.qty * l.price)"/>
+                            </div>
+                            <div class="small text-muted" t-if="l.description" t-esc="l.description"/>
+                            <div class="d-flex align-items-center gap-1 mt-1">
+                                <button class="btn btn-sm btn-outline-secondary" t-on-click="() =&gt; this.changeQty(l, -1)">-</button>
+                                <span class="px-2" t-esc="l.qty"/>
+                                <button class="btn btn-sm btn-outline-secondary" t-on-click="() =&gt; this.changeQty(l, 1)">+</button>
+                                <input class="form-control form-control-sm ms-2" t-att-value="l.note" t-on-input="(ev) =&gt; l.note = ev.target.value" t-att-placeholder="this.labels.lineNote"/>
+                                <button class="btn btn-sm btn-link text-danger" t-on-click="() =&gt; this.removeLine(l)"><i class="fa fa-trash"/></button>
+                            </div>
+                        </div>
+                        <div t-if="this.state.orderType === 'delivery'" class="d-flex align-items-center gap-2 mt-2">
+                            <label class="small fw-bold me-auto"><t t-esc="this.labels.deliveryFee"/></label>
+                            <input type="number" min="0" step="0.01" class="form-control form-control-sm"
+                                   style="max-width:120px"
+                                   t-att-value="this.state.deliveryFee"
+                                   t-on-change="(ev) =&gt; this.onDeliveryFeeChange(ev)"/>
+                        </div>
+                        <div t-if="this.state.quote" class="d-flex justify-content-between small text-muted mt-2">
+                            <span><t t-esc="this.labels.untaxed"/></span><span t-esc="this.money(this.state.quote.untaxed)"/>
+                        </div>
+                        <div t-if="this.state.quote" class="d-flex justify-content-between small text-muted">
+                            <span><t t-esc="this.labels.taxes"/></span><span t-esc="this.money(this.state.quote.tax)"/>
+                        </div>
+                        <div t-if="this.state.orderType === 'delivery' &amp;&amp; this.state.deliveryFee &gt; 0"
+                             class="d-flex justify-content-between small text-muted">
+                            <span><t t-esc="this.labels.deliveryFee"/></span>
+                            <span t-esc="this.money(this.state.deliveryFee)"/>
+                        </div>
+                        <div class="d-flex justify-content-between fw-bold fs-5 mt-2">
+                            <span><t t-esc="this.labels.totalInclTax"/></span><span t-esc="this.money(this.cartTotal)"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <label class="small fw-bold"><t t-esc="this.labels.expectedPaymentMethodPaidAtThe"/></label>
+                        <select class="form-select mb-2" t-on-change="(ev) =&gt; this.onPaymentMethodChange(ev)">
+                            <option value="0"><t t-esc="this.labels.selectPaymentMethod"/></option>
+                            <option t-foreach="this.state.paymentMethods" t-as="m" t-key="m.id" t-att-value="m.id" t-att-selected="m.id === this.state.paymentMethodId" t-esc="m.name"/>
+                        </select>
+                        <label class="small fw-bold"><t t-esc="this.labels.internalNoteForTheBranch"/></label>
+                        <textarea class="form-control mb-2" rows="2" t-att-value="this.state.internalNote" t-on-input="(ev) =&gt; this.state.internalNote = ev.target.value"/>
+                        <label class="small fw-bold"><t t-esc="this.labels.customerNote"/></label>
+                        <textarea class="form-control mb-2" rows="2" t-att-value="this.state.customerNote" t-on-input="(ev) =&gt; this.state.customerNote = ev.target.value"/>
+                        <div class="form-check mb-2">
+                            <input type="checkbox" class="form-check-input" id="cc_sched" t-att-checked="this.state.isScheduled" t-on-change="(ev) =&gt; this.state.isScheduled = ev.target.checked"/>
+                            <label class="form-check-label" for="cc_sched"><t t-esc="this.labels.scheduleForLater"/></label>
+                        </div>
+                        <input t-if="this.state.isScheduled" type="datetime-local" class="form-control mb-2" t-att-value="this.state.scheduledAt" t-on-input="(ev) =&gt; this.state.scheduledAt = ev.target.value"/>
+                        <button class="btn btn-success w-100 btn-lg" t-att-disabled="this.state.busy" t-on-click="() =&gt; this.placeOrder()">
+                            <i class="fa fa-paper-plane"/> <t t-esc="this.labels.sendOrderToBranch"/>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header fw-bold"><t t-esc="this.labels.liveOrders"/></div>
+                    <div class="card-body o_cc_panel">
+                        <div t-if="!this.state.recent.length" class="text-muted small"><t t-esc="this.labels.noRecentOrders"/></div>
+                        <div t-foreach="this.state.recent" t-as="o" t-key="o.id" class="border-bottom py-2 small">
+                            <div class="d-flex justify-content-between">
+                                <a href="#" t-on-click.prevent="() =&gt; this.openOrder(o)"><strong t-esc="o.name"/></a>
+                                <span t-attf-class="badge #{this.stateClass(o.state)}" t-esc="o.state_label"/>
+                            </div>
+                            <div><t t-esc="o.partner"/> - <t t-esc="o.branch"/> - <t t-esc="this.money(o.total)"/></div>
+                            <div t-if="o.is_scheduled" class="text-info"><i class="fa fa-clock-o"/> <t t-esc="this.labels.scheduledAt(this.fmtDate(o.scheduled))"/></div>
+                            <div t-if="o.payment_method" class="text-muted"><t t-esc="this.labels.paymentLine(o.payment_method)"/></div>
+                            <div t-if="o.courier_name" class="text-muted"><i class="fa fa-motorcycle"/> <t t-esc="o.courier_name"/> <t t-esc="o.courier_phone"/></div>
+                            <div t-if="o.push_state === 'queued'" class="text-warning" t-esc="this.queueText(o)"/>
+                            <div t-if="o.push_state === 'failed'" class="text-danger">
+                                <t t-esc="this.labels.sendFailed"/>: <t t-esc="o.push_error"/>
+                                <button class="btn btn-sm btn-outline-warning ms-1" t-on-click="() =&gt; this.retryPush(o)">
+                                    <t t-esc="this.labels.retrySend"/>
+                                </button>
+                            </div>
+                            <div t-if="o.cancel_reason" class="text-danger"><t t-esc="this.labels.cancelledLine(o.cancel_reason)"/></div>
+                            <button t-if="this.canCancel and !['cancelled', 'delivered'].includes(o.state)" class="btn btn-sm btn-outline-danger mt-1" t-on-click="() =&gt; this.cancelOrder(o)"><t t-esc="this.labels.cancel"/></button>
+                            <button t-if="o.state !== 'draft'" class="btn btn-sm btn-outline-secondary mt-1 ms-1"
+                                    t-on-click="() =&gt; this.printReceipt(o)">
+                                <t t-esc="this.labels.printReceipt"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</t>
+
+<t t-name="restaurant_call_center.Dashboard">
+    <div class="o_cc_dashboard o_action p-3 overflow-auto">
+        <div t-if="this.state.data">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <h3 class="me-auto m-0"><t t-esc="this.labels.supervisorDashboard"/></h3>
+                <label><t t-esc="this.labels.period"/></label>
+                <select class="form-select w-auto" t-on-change="(ev) =&gt; this.onDays(ev)">
+                    <option value="1" t-att-selected="this.state.days === 1"><t t-esc="this.labels.today"/></option>
+                    <option value="7" t-att-selected="this.state.days === 7"><t t-esc="this.labels.days7"/></option>
+                    <option value="30" t-att-selected="this.state.days === 30"><t t-esc="this.labels.days30"/></option>
+                    <option value="90" t-att-selected="this.state.days === 90"><t t-esc="this.labels.days90"/></option>
+                </select>
+            </div>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+                <div class="card o_cc_kpi p-3"><div class="text-muted"><t t-esc="this.labels.calls"/></div><div class="fs-2" t-esc="this.state.data.kpis.calls"/></div>
+                <div class="card o_cc_kpi p-3"><div class="text-muted"><t t-esc="this.labels.avgHandlingMin"/></div><div class="fs-2" t-esc="this.state.data.kpis.avg_minutes"/></div>
+                <div class="card o_cc_kpi p-3"><div class="text-muted"><t t-esc="this.labels.orders"/></div><div class="fs-2" t-esc="this.state.data.kpis.orders"/></div>
+                <div class="card o_cc_kpi p-3"><div class="text-muted"><t t-esc="this.labels.cancelled"/></div><div class="fs-2" t-esc="this.state.data.kpis.cancelled"/></div>
+                <div class="card o_cc_kpi p-3"><div class="text-muted"><t t-esc="this.labels.conversion"/></div><div class="fs-2" t-esc="this.state.data.kpis.conversion"/></div>
+                <div class="card o_cc_kpi p-3"><div class="text-muted"><t t-esc="this.labels.openComplaints"/></div><div class="fs-2" t-esc="this.state.data.kpis.open_complaints"/></div>
+                <div class="card o_cc_kpi p-3"><div class="text-muted"><t t-esc="this.labels.closedWithoutResolution"/></div><div class="fs-2" t-esc="this.state.data.kpis.closed_without_resolution"/></div>
+                <div class="card o_cc_kpi p-3"><div class="text-muted"><t t-esc="this.labels.slaBreached"/></div><div class="fs-2 text-danger" t-esc="this.state.data.kpis.sla_breached"/></div>
+            </div>
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <div class="card"><div class="card-header fw-bold"><t t-esc="this.labels.callsPerAgent"/></div>
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th><t t-esc="this.labels.employee"/></th><th><t t-esc="this.labels.calls"/></th><th><t t-esc="this.labels.avgMin"/></th><th><t t-esc="this.labels.conversion"/></th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="this.state.data.agents" t-as="a" t-key="a_index">
+                                    <td t-esc="a.name"/><td t-esc="a.calls"/><td t-esc="a.avg_minutes"/><td t-esc="a.conversion"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="card"><div class="card-header fw-bold"><t t-esc="this.labels.ordersPerBranch"/></div>
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th><t t-esc="this.labels.branch"/></th><th><t t-esc="this.labels.orders"/></th><th><t t-esc="this.labels.cancelled"/></th><th><t t-esc="this.labels.amount"/></th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="this.state.data.branches" t-as="b" t-key="b_index">
+                                    <td t-esc="b.name"/><td t-esc="b.orders"/><td t-esc="b.cancelled"/><td t-esc="b.amount"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="card"><div class="card-header fw-bold"><t t-esc="this.labels.complaintsByState"/></div>
+                        <table class="table table-sm mb-0">
+                            <tbody>
+                                <tr t-foreach="this.state.data.complaints" t-as="c" t-key="c.key">
+                                    <td t-esc="c.label"/><td t-esc="c.count"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</t>
+
+</templates>

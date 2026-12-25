@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="complaint_type_late_delivery" model="call.center.complaint.type"><field name="name">Late Delivery</field><field name="code">late_delivery</field><field name="sequence">10</field><field name="default_severity">high</field></record>
+        <record id="complaint_type_wrong_order" model="call.center.complaint.type"><field name="name">Wrong Order</field><field name="code">wrong_order</field><field name="sequence">20</field><field name="default_severity">high</field></record>
+        <record id="complaint_type_missing_item" model="call.center.complaint.type"><field name="name">Missing Item</field><field name="code">missing_item</field><field name="sequence">30</field><field name="default_severity">high</field></record>
+        <record id="complaint_type_cold_bad_food" model="call.center.complaint.type"><field name="name">Cold or Bad Food</field><field name="code">cold_bad_food</field><field name="sequence">40</field><field name="default_severity">high</field></record>
+        <record id="complaint_type_rude_staff" model="call.center.complaint.type"><field name="name">Rude Staff</field><field name="code">rude_staff</field><field name="sequence">50</field><field name="default_severity">medium</field></record>
+        <record id="complaint_type_billing_price" model="call.center.complaint.type"><field name="name">Billing or Price</field><field name="code">billing_price</field><field name="sequence">60</field><field name="default_severity">medium</field></record>
+        <record id="complaint_type_delivery_fee" model="call.center.complaint.type"><field name="name">Delivery Fee</field><field name="code">delivery_fee</field><field name="sequence">70</field><field name="default_severity">medium</field></record>
+        <record id="complaint_type_address_zone" model="call.center.complaint.type"><field name="name">Address or Zone</field><field name="code">address_zone</field><field name="sequence">80</field><field name="default_severity">medium</field></record>
+        <record id="complaint_type_repeated" model="call.center.complaint.type"><field name="name">Repeated Complaint</field><field name="code">repeated_complaint</field><field name="sequence">90</field><field name="default_severity">critical</field></record>
+        <record id="complaint_type_other" model="call.center.complaint.type"><field name="name">Other</field><field name="code">other</field><field name="sequence">100</field><field name="default_severity">medium</field><field name="is_other" eval="True"/></record>
+    </data>
+</odoo>

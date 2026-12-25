@@ -1,0 +1,57 @@
+id,name,model_id,group_id/id,operation,domain
+acc_cc_branch_agent,call.center.branch agent,call.center.branch,restaurant_call_center.group_call_center_agent,r,
+acc_cc_branch_branch_user,call.center.branch branch user,call.center.branch,restaurant_call_center.group_call_center_branch_user,r,
+acc_cc_branch_pos,call.center.branch pos user,call.center.branch,point_of_sale.group_pos_user,r,
+acc_cc_branch_manager,call.center.branch manager,call.center.branch,restaurant_call_center.group_call_center_manager,crud,
+acc_cc_zone_agent,call.center.zone agent,call.center.zone,restaurant_call_center.group_call_center_agent,r,
+acc_cc_zone_branch_user,call.center.zone branch user,call.center.zone,restaurant_call_center.group_call_center_branch_user,r,
+acc_cc_zone_pos,call.center.zone pos user,call.center.zone,point_of_sale.group_pos_user,r,
+acc_cc_zone_manager,call.center.zone manager,call.center.zone,restaurant_call_center.group_call_center_manager,crud,
+acc_cc_reason_agent,call.center.cancel.reason agent,call.center.cancel.reason,restaurant_call_center.group_call_center_agent,r,
+acc_cc_reason_branch_user,call.center.cancel.reason branch user,call.center.cancel.reason,restaurant_call_center.group_call_center_branch_user,r,
+acc_cc_reason_pos,call.center.cancel.reason pos user,call.center.cancel.reason,point_of_sale.group_pos_user,r,
+acc_cc_reason_manager,call.center.cancel.reason manager,call.center.cancel.reason,restaurant_call_center.group_call_center_manager,crud,
+acc_cc_bp_agent,bp agent,call.center.branch.product,restaurant_call_center.group_call_center_agent,r,
+acc_cc_bp_branch_user,bp branch user,call.center.branch.product,restaurant_call_center.group_call_center_branch_user,r,
+acc_cc_bp_pos,bp pos,call.center.branch.product,point_of_sale.group_pos_user,r,
+acc_cc_bp_branch_manager,bp branch manager,call.center.branch.product,restaurant_call_center.group_call_center_branch_manager,crud,"[('branch_id.manager_user_ids','in',[user.id])]"
+acc_cc_bp_manager,bp manager,call.center.branch.product,restaurant_call_center.group_call_center_manager,crud,
+acc_cc_call_agent,call agent,call.center.call,restaurant_call_center.group_call_center_agent,cru,
+acc_cc_call_manager,call manager,call.center.call,restaurant_call_center.group_call_center_manager,crud,
+rule_cc_call_company,call company,call.center.call,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+acc_cc_order_agent,order agent,call.center.order,restaurant_call_center.group_call_center_agent,cru,
+acc_cc_order_branch_user,order branch user,call.center.order,restaurant_call_center.group_call_center_branch_user,ru,"['|',('branch_id.user_ids','in',[user.id]),('branch_id.manager_user_ids','in',[user.id])]"
+acc_cc_order_pos,order pos,call.center.order,point_of_sale.group_pos_user,r,
+acc_cc_order_manager,order manager,call.center.order,restaurant_call_center.group_call_center_manager,crud,
+rule_cc_order_company,order company,call.center.order,,crud,"[('company_id','in',company_ids)]"
+acc_cc_line_agent,line agent,call.center.order.line,restaurant_call_center.group_call_center_agent,crud,
+acc_cc_line_branch_user,line branch user,call.center.order.line,restaurant_call_center.group_call_center_branch_user,r,"['|',('order_id.branch_id.user_ids','in',[user.id]),('order_id.branch_id.manager_user_ids','in',[user.id])]"
+acc_cc_line_pos,line pos,call.center.order.line,point_of_sale.group_pos_user,r,
+acc_cc_line_manager,line manager,call.center.order.line,restaurant_call_center.group_call_center_manager,crud,
+acc_cc_complaint_agent,complaint agent,call.center.complaint,restaurant_call_center.group_call_center_agent,cru,
+acc_cc_complaint_branch_user,complaint branch user,call.center.complaint,restaurant_call_center.group_call_center_branch_user,ru,"['|',('branch_id.user_ids','in',[user.id]),('branch_id.manager_user_ids','in',[user.id])]"
+acc_cc_complaint_manager,complaint manager,call.center.complaint,restaurant_call_center.group_call_center_manager,crud,
+rule_cc_complaint_company,complaint company,call.center.complaint,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+rule_cc_branch_company,branch company,call.center.branch,,crud,"[('company_id','in',company_ids)]"
+acc_cc_cancel_wizard_manager,cancel wizard manager,call.center.cancel.wizard,restaurant_call_center.group_call_center_manager,crud,
+acc_cc_cancel_wizard_branch_manager,cancel wizard branch manager,call.center.cancel.wizard,restaurant_call_center.group_call_center_branch_manager,crud,
+acc_cc_override_wizard_agent,override wizard agent,call.center.branch.override.wizard,restaurant_call_center.group_call_center_agent,crud,
+acc_cc_override_wizard_manager,override wizard manager,call.center.branch.override.wizard,restaurant_call_center.group_call_center_manager,crud,
+acc_cc_agent_agent,agent employee register,call.center.agent,restaurant_call_center.group_call_center_agent,r,
+acc_cc_agent_manager,agent employee register manager,call.center.agent,restaurant_call_center.group_call_center_manager,crud,
+rule_cc_agent_company,employee register company,call.center.agent,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+acc_cc_agent_session_agent,agent session own,call.center.agent.session,restaurant_call_center.group_call_center_agent,r,"[('user_id','=',user.id)]"
+acc_cc_agent_session_manager,agent session manager,call.center.agent.session,restaurant_call_center.group_call_center_manager,crud,
+rule_cc_agent_session_company,agent session company,call.center.agent.session,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+acc_cc_agent_code_wizard_manager,agent code wizard manager,call.center.agent.code.wizard,restaurant_call_center.group_call_center_manager,crud,
+acc_cc_payment_wizard_agent,payment wizard agent,call.center.payment.wizard,restaurant_call_center.group_call_center_agent,crud,
+acc_cc_pos_payment_method_agent,agent reads payment methods,pos.payment.method,restaurant_call_center.group_call_center_agent,r,
+acc_cc_pos_payment_method_branch_user,branch user reads payment methods,pos.payment.method,restaurant_call_center.group_call_center_branch_user,r,
+acc_cc_pos_config_agent,agent reads pos config,pos.config,restaurant_call_center.group_call_center_agent,r,
+acc_cc_pos_config_branch_user,branch user reads pos config,pos.config,restaurant_call_center.group_call_center_branch_user,r,
+acc_cc_pos_session_agent,agent reads pos session,pos.session,restaurant_call_center.group_call_center_agent,r,
+acc_cc_pos_session_branch_user,branch user reads pos session,pos.session,restaurant_call_center.group_call_center_branch_user,r,
+acc_cc_complaint_type_agent,complaint type agent,call.center.complaint.type,restaurant_call_center.group_call_center_agent,r,
+acc_cc_complaint_type_branch_user,complaint type branch user,call.center.complaint.type,restaurant_call_center.group_call_center_branch_user,r,
+acc_cc_complaint_type_branch_manager,complaint type branch manager,call.center.complaint.type,restaurant_call_center.group_call_center_branch_manager,crud,
+acc_cc_complaint_type_manager,complaint type manager,call.center.complaint.type,restaurant_call_center.group_call_center_manager,crud,

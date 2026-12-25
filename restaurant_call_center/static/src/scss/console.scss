@@ -1,0 +1,11 @@
+.o_cc_console {
+    .o_cc_menu_card {
+        cursor: pointer;
+        &:hover { border-color: var(--primary); }
+        &.o_cc_out { opacity: 0.55; }
+    }
+    .o_cc_panel { max-height: calc(100vh - 160px); overflow-y: auto; }
+    .o_cc_incoming { position: sticky; top: 0; z-index: 10; }
+}
+.o_cc_dashboard .o_cc_kpi { min-width: 150px; }
+.o_cc_lock { min-height: 70vh; }

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_call_center_root" name="Call Center" sequence="35" web_icon="restaurant_call_center,static/description/icon.png"
+              groups="group_call_center_agent,group_call_center_branch_user,group_call_center_manager,point_of_sale.group_pos_manager"/>
+
+    <menuitem id="menu_call_center_console" name="Agent Console" parent="menu_call_center_root" sequence="1"
+              action="action_call_center_console" groups="group_call_center_agent"/>
+
+    <menuitem id="menu_call_center_orders" name="Orders" parent="menu_call_center_root" sequence="10"
+              groups="group_call_center_agent,group_call_center_manager"/>
+    <menuitem id="menu_call_center_orders_all" name="All Orders" parent="menu_call_center_orders" sequence="1"
+              action="action_call_center_order"/>
+
+    <menuitem id="menu_call_center_branch_orders" name="Branch Orders" parent="menu_call_center_root" sequence="15"
+              action="action_call_center_branch_orders" groups="group_call_center_branch_user"/>
+
+    <menuitem id="menu_call_center_calls" name="Calls" parent="menu_call_center_root" sequence="20"
+              action="action_call_center_call" groups="group_call_center_agent"/>
+    <menuitem id="menu_call_center_complaints" name="Complaints" parent="menu_call_center_root" sequence="30"
+              action="action_call_center_complaint" groups="group_call_center_agent,group_call_center_branch_user"/>
+    <menuitem id="menu_call_center_branch_stock" name="Branch Stock &amp; Menu" parent="menu_call_center_root" sequence="40"
+              action="action_call_center_branch_product" groups="group_call_center_agent,group_call_center_branch_user"/>
+
+    <menuitem id="menu_call_center_dashboard" name="Dashboard" parent="menu_call_center_root" sequence="50"
+              groups="group_call_center_manager"/>
+    <menuitem id="menu_call_center_dashboard_main" name="Supervisor Dashboard" parent="menu_call_center_dashboard" sequence="1"
+              action="action_call_center_dashboard"/>
+    <menuitem id="menu_call_center_dashboard_calls" name="Calls per Agent" parent="menu_call_center_dashboard" sequence="2"
+              action="action_call_center_calls_analysis"/>
+    <menuitem id="menu_call_center_dashboard_orders" name="Orders per Branch" parent="menu_call_center_dashboard" sequence="3"
+              action="action_call_center_orders_analysis"/>
+    <record id="action_call_center_complaints_by_type" model="ir.actions.act_window">
+        <field name="name">Complaints by Type</field>
+        <field name="res_model">call.center.complaint</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_ids" eval="[(5,0,0),(0,0,{'view_mode':'graph','view_id':ref('view_call_center_complaint_graph_type')}),(0,0,{'view_mode':'pivot','view_id':ref('view_call_center_complaint_pivot')})]"/>
+    </record>
+    <menuitem id="menu_call_center_dashboard_complaints_type" name="Complaints by Type"
+              parent="menu_call_center_dashboard" sequence="4"
+              action="action_call_center_complaints_by_type" groups="group_call_center_manager"/>
+
+    <menuitem id="menu_call_center_config" name="Configuration" parent="menu_call_center_root" sequence="90"
+              groups="group_call_center_manager,point_of_sale.group_pos_manager"/>
+    <menuitem id="menu_call_center_config_branches" name="Branches" parent="menu_call_center_config" sequence="1"
+              action="action_call_center_branch" groups="group_call_center_manager"/>
+    <menuitem id="menu_call_center_config_pos" name="POS Registers" parent="menu_call_center_config" sequence="2"
+              action="action_pos_config_call_center" groups="point_of_sale.group_pos_manager"/>
+    <menuitem id="menu_call_center_config_agents" name="Employees" parent="menu_call_center_config" sequence="4"
+              action="action_call_center_agent" groups="group_call_center_manager"/>
+    <menuitem id="menu_call_center_config_sessions" name="Employee Sessions" parent="menu_call_center_config" sequence="5"
+              action="action_call_center_agent_session" groups="group_call_center_manager"/>
+    <menuitem id="menu_call_center_config_reasons" name="Cancellation Reasons" parent="menu_call_center_config" sequence="3"
+              action="action_call_center_cancel_reason" groups="group_call_center_manager"/>
+    <record id="action_call_center_params" model="ir.actions.act_window">
+        <field name="name">Webhook &amp; Settings Parameters</field>
+        <field name="res_model">ir.config_parameter</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('key', '=like', 'call_center.%')]</field>
+    </record>
+    <menuitem id="menu_call_center_config_params" name="Webhook &amp; Parameters" parent="menu_call_center_config" sequence="9"
+              action="action_call_center_params" groups="base.group_system"/>
+</odoo>

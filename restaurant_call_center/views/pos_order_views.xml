@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_order_form_call_center" model="ir.ui.view">
+        <field name="name">pos.order.form.call.center</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Call Center" invisible="not call_center_order_id">
+                    <group>
+                        <field name="call_center_order_id" readonly="1"/>
+                        <field name="cc_order_type" readonly="1"/>
+                        <field name="cc_state" readonly="1"/>
+                        <field name="cc_payment_method_id" readonly="1"/>
+                        <field name="cc_is_scheduled" readonly="1"/>
+                        <field name="cc_scheduled_datetime" readonly="1" invisible="not cc_is_scheduled"/>
+                    </group>
+                    <group>
+                        <field name="cc_internal_note" readonly="1"/>
+                        <field name="cc_customer_note" readonly="1"/>
+                        <field name="cc_delivery_address" readonly="1"/>
+                        <field name="cc_courier_name" readonly="1"/>
+                        <field name="cc_courier_phone" readonly="1"/>
+                    </group>
+                    <div colspan="2" class="text-muted">
+                        The expected payment method is informational: no payment is created, the payment is taken at the register.
+                    </div>
+                    <div colspan="2">
+                        <button name="action_open_call_center_order" type="object" string="Open Call Center Order" class="btn-secondary me-2"/>
+                        <button name="action_call_center_cancel" type="object" string="Cancel Call Center Order"
+                                class="btn-danger" invisible="cc_state in ('cancelled', 'delivered')"/>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

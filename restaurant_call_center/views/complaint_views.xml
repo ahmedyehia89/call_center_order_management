@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_call_center_complaint_form" model="ir.ui.view">
+        <field name="name">call.center.complaint.form</field>
+        <field name="model">call.center.complaint</field>
+        <field name="arch" type="xml">
+            <form string="Complaint">
+                <header>
+                    <button name="action_start" string="Start" type="object" class="btn-primary" invisible="state != 'new'"/>
+                    <button name="action_resolve" string="Resolve" type="object" class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_close" string="Close" type="object" invisible="state not in ('new', 'in_progress', 'resolved')"/>
+                    <button name="action_reopen" string="Reopen" type="object" invisible="state not in ('resolved', 'closed')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,in_progress,resolved,closed"/>
+                </header>
+                <sheet>
+                    <h1><field name="name"/></h1>
+                    <group>
+                        <group>
+                            <field name="subject"/>
+                            <field name="partner_id"/>
+                            <field name="order_id" domain="[('partner_id', '=', partner_id)]"/>
+                            <field name="branch_id"/>
+                        </group>
+                        <group>
+                            <field name="severity"/>
+                            <field name="type_id" required="1"/>
+                            <field name="user_id"/>
+                            <field name="date_opened"/>
+                            <field name="sla_deadline"/>
+                            <field name="sla_state" widget="badge"
+                                   decoration-success="sla_state in ('ok', 'met')"
+                                   decoration-warning="sla_state in ('at_risk', 'unresolved')"
+                                   decoration-danger="sla_state in ('breached', 'late')"/>
+                            <field name="date_resolved"/>
+                            <field name="closed_without_resolution"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Resolution" name="resolution">
+                            <field name="resolution" readonly="state in ('resolved', 'closed')"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_call_center_complaint_list" model="ir.ui.view">
+        <field name="name">call.center.complaint.list</field>
+        <field name="model">call.center.complaint</field>
+        <field name="arch" type="xml">
+            <list string="Complaints" decoration-danger="sla_state == 'breached'">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="partner_id"/>
+                <field name="order_id"/>
+                <field name="branch_id"/>
+                <field name="type_id"/>
+                <field name="severity" widget="badge"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="sla_deadline"/>
+                <field name="sla_state" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_call_center_complaint_kanban" model="ir.ui.view">
+        <field name="name">call.center.complaint.kanban</field>
+        <field name="model">call.center.complaint</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="severity" widget="badge"/>
+                        </div>
+                        <field name="subject"/>
+                        <field name="partner_id" class="text-muted"/>
+                        <field name="branch_id" class="text-muted"/>
+                        <footer>
+                            <field name="sla_state" widget="badge"
+                                   decoration-success="sla_state in ('ok', 'met')"
+                                   decoration-warning="sla_state == 'at_risk'"
+                                   decoration-danger="sla_state in ('breached', 'late')"/>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_call_center_complaint_search" model="ir.ui.view">
+        <field name="name">call.center.complaint.search</field>
+        <field name="model">call.center.complaint</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="partner_id"/>
+                <field name="order_id"/>
+                <field name="branch_id"/>
+                <field name="type_id"/>
+                <field name="user_id"/>
+                <filter string="My Complaints" name="mine" domain="[('user_id', '=', uid)]"/>
+                <filter string="Open" name="open" domain="[('state', 'in', ('new', 'in_progress'))]"/>
+                <filter string="Closed Without Resolution" name="unresolved" domain="[('closed_without_resolution', '=', True)]"/>
+                <filter string="SLA Breached" name="breached"
+                        domain="[('state', 'in', ('new', 'in_progress')), ('sla_deadline', '&lt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Severity" name="group_severity" context="{'group_by': 'severity'}"/>
+                    <filter string="Complaint Type" name="group_type" context="{'group_by': 'type_id'}"/>
+                    <filter string="Branch" name="group_branch" context="{'group_by': 'branch_id'}"/>
+                    <filter string="Assignee" name="group_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_call_center_complaint_pivot" model="ir.ui.view">
+        <field name="name">call.center.complaint.pivot</field>
+        <field name="model">call.center.complaint</field>
+        <field name="arch" type="xml">
+            <pivot string="Complaints Analysis">
+                <field name="type_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_call_center_complaint_graph" model="ir.ui.view">
+        <field name="name">call.center.complaint.graph</field>
+        <field name="model">call.center.complaint</field>
+        <field name="arch" type="xml">
+            <graph string="Complaints by State" type="pie">
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_call_center_complaint_graph_type" model="ir.ui.view">
+        <field name="name">call.center.complaint.graph.type</field>
+        <field name="model">call.center.complaint</field>
+        <field name="arch" type="xml">
+            <graph string="Complaints by Type" type="bar">
+                <field name="type_id"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_call_center_complaint" model="ir.actions.act_window">
+        <field name="name">Complaints</field>
+        <field name="res_model">call.center.complaint</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+    </record>
+</odoo>
